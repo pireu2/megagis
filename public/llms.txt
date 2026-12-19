@@ -1,21 +1,31 @@
 # Megagis S.R.L.
 
-> Megagis S.R.L. is an ANCPI Class I authorized company based in Târgoviște, Dâmbovița, Romania. We provide comprehensive land cadastre, topography services, and advanced GIS (Geographic Information Systems) solutions across Romania for both the private and public sectors.
+> Megagis S.R.L. is an ANCPI Class I authorized company (RO-B-J 2489/2022) based in Târgoviște, Dâmbovița, Romania, providing land cadastre, engineering topography, and GIS solutions nationwide for the public and private sectors.
 
-## Contact Information
-- **Location**: Str. Răsăritului nr. 6, Târgoviște, Dâmbovița, 130050, Romania
-- **Phone**: +40 727 323 869
-- **Email**: office@megagis.ro
-- **Website**: https://megagis.ro
-- **Facebook**: https://www.facebook.com/megagis/?locale=ro_RO
+MEGAGIS S.R.L. (Str. Răsăritului nr. 6, Târgoviște, Dâmbovița, 130050, Romania | Phone: +40 727 323 869 | Email: office@megagis.ro) has delivered over 50 Systematic Cadastre and Green Space Register projects and registered more than 100,000 properties and administrative units (UATs) across Romania.
 
-## Services Offered
-1. **Cadastru Sistematic (Systematic Cadastre - PNCCF)**: Systematic property registration in the Integrated Cadastre and Land Registry System.
-2. **Topografie Inginerească și Geodezie (Engineering Topography & Geodesy)**: High-precision topographical surveys, stakeouts, and 3D terrain modeling.
-3. **GIS și Cartografie Digitală (GIS & Digital Cartography)**: Development of geographic information systems, spatial databases, and digital maps.
-4. **Registrul Spațiilor Verzi (Green Space Register - RSV)**: Inventory and mapping of green spaces for local public authorities.
-5. **Consultanță Tehnică și Urbanism (Technical Consulting & Urban Planning)**: Specialized consulting for PUG, PUZ, PUD documentation and cadastral approvals.
+## Core Pages
 
-## Key Facts
-- **Certifications**: ANCPI Class I (RO-B-J 2489/2022)
-- **Experience**: Over 50+ Systematic Cadastre & Green Spaces Projects, over 100,000 properties and administrative units registered.
+- [Home (Română)](https://megagis.ro/ro): Primary Romanian homepage with service overview, GIS software platforms, field equipment, and project highlights.
+- [Home (English)](https://megagis.ro/en): English overview of Megagis cadastral, topographical surveying, and GIS services.
+- [Home (Deutsch)](https://megagis.ro/de): German overview of Megagis cadastral, topographical surveying, and GIS services.
+- [Servicii (RO)](https://megagis.ro/ro/servicii): Complete catalog of cadastral, surveying, GIS, green space registry, and technical consulting services.
+- [Proiecte (RO)](https://megagis.ro/ro/proiecte): Portfolio of completed PNCCF, RSV, utility network, and infrastructure projects across Romania.
+- [Despre Noi (RO)](https://megagis.ro/ro/despre-noi): Company profile, ANCPI/ANRE certifications, GNSS RTK & total station fleet, and team gallery.
+- [Întrebări Frecvente (RO)](https://megagis.ro/ro/faq): Frequently asked questions for municipalities (B2G) and private developers (B2B).
+- [Contact (RO)](https://megagis.ro/ro/contact): Direct phone, email, working hours (Monday–Friday, 08:00–17:00), and project quote request form.
+
+## Services
+
+- [Cadastru Sistematic (PNCCF)](https://megagis.ro/ro/servicii/cadastru-sistematic): End-to-end systematic property registration in the National Integrated Cadastre and Land Registry System.
+- [Topografie și Geodezie](https://megagis.ro/ro/servicii/topografie-geodezie): High-precision GNSS RTK and robotic total station surveys, stakeouts, site plans, and 3D terrain modeling.
+- [GIS și Cartografie Digitală](https://megagis.ro/ro/servicii/gis-cartografie): Enterprise GIS databases, WebGIS portals, utility network mapping, and multi-format spatial data conversion.
+- [Registrul Spațiilor Verzi (RSV)](https://megagis.ro/ro/servicii/registrul-spatiilor-verzi): Urban green space inventory, tree health assessment, and Law 24/2007 compliance for municipalities.
+- [Consultanță Tehnică și Urbanism](https://megagis.ro/ro/servicii/consultanta-tehnica): Technical advisory for PUG, PUZ, PUD documentation, cadastral verification, and ANCPI/OCPI approvals.
+
+## Optional
+
+- [Sitemap](https://megagis.ro/sitemap.xml): XML sitemap of all canonical Romanian, English, and German pages.
+- [Politica de Confidențialitate](https://megagis.ro/ro/privacy): Privacy policy and personal data protection notice.
+- [Termeni și Condiții](https://megagis.ro/ro/terms): Terms and conditions of website use.
+- [Facebook](https://www.facebook.com/megagis/?locale=ro_RO): Official Megagis Facebook page.

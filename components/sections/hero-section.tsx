@@ -34,7 +34,8 @@ export function HeroSection({ lang, dict, bgVideoSrc }: HeroSectionProps) {
             fill
             priority
             fetchPriority="high"
-            sizes="100vw"
+            quality={50}
+            sizes="(max-width: 768px) 640px, 100vw"
             className="object-cover object-center opacity-10 grayscale-[30%]"
           />
         </div>

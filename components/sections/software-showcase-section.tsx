@@ -165,7 +165,7 @@ export function SoftwareShowcaseSection({
                         alt={current.title}
                         fill
                         sizes="(max-width: 1024px) 100vw, 58vw"
-                        quality={90}
+                        quality={75}
                         className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                       />
                       {current.videoPath && (

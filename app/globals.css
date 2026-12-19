@@ -10,7 +10,7 @@
   --primary-300: #6ee7a0;
   --primary-400: #34d379;
   --primary-500: #16a34a;
-  --primary-600: #148c3f;
+  --primary-600: #15803d;
   --primary-700: #166534;
   --primary-800: #14532d;
   --primary-900: #0f3d21;
@@ -63,7 +63,7 @@
   --muted: #f5f5f4;
   --muted-foreground: var(--slate-500);
   --accent: var(--accent-amber);
-  --accent-foreground: #ffffff;
+  --accent-foreground: #0f172a;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
   --border: var(--slate-200);
