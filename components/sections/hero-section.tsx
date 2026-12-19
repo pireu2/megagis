@@ -33,6 +33,7 @@ export function HeroSection({ lang, dict, bgVideoSrc }: HeroSectionProps) {
             alt="Megagis Field Surveying"
             fill
             priority
+            fetchPriority="high"
             sizes="100vw"
             className="object-cover object-center opacity-10 grayscale-[30%]"
           />
@@ -57,37 +58,22 @@ export function HeroSection({ lang, dict, bgVideoSrc }: HeroSectionProps) {
         {/* Main Content Area */}
         <div className="max-w-5xl text-flush-left">
           {/* Subtle Overline badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="flex items-center gap-2 mb-4 md:mb-8 text-sm font-medium text-slate-500"
-          >
+          <div className="flex items-center gap-2 mb-4 md:mb-8 text-sm font-medium text-slate-500">
             <ShieldCheck className="h-4 w-4 text-primary-600" />
             <span className="text-slate-700 font-semibold">
               {dict.ancpiBadge ?? "ANCPI Clasa I"}
             </span>
-          </motion.div>
+          </div>
 
           {/* Massive Swiss Typography Heading */}
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-            className="heading-massive text-slate-900 mb-6 md:mb-8 tracking-tight leading-[0.95] max-w-5xl"
-          >
+          <h1 className="heading-massive text-slate-900 mb-6 md:mb-8 tracking-tight leading-[0.95] max-w-5xl">
             {dict.title}
-          </motion.h1>
+          </h1>
 
           {/* Description */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
-            className="text-base md:text-lg lg:text-xl text-slate-600 leading-relaxed max-w-3xl mb-8 md:mb-10"
-          >
+          <p className="text-base md:text-lg lg:text-xl text-slate-600 leading-relaxed max-w-3xl mb-8 md:mb-10">
             {dict.description}
-          </motion.p>
+          </p>
 
           {/* CTA Buttons */}
           <motion.div

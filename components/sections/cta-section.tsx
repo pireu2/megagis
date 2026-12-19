@@ -2,6 +2,7 @@
 
 import { ArrowRight, Phone, Mail } from "lucide-react";
 import { motion } from "framer-motion";
+import { track } from "@vercel/analytics";
 import { Button } from "@/components/ui/button";
 import { LocaleLink } from "@/components/locale-link";
 import type { Locale, CtaSectionDict, FooterDict } from "@/lib/i18n";
@@ -64,7 +65,10 @@ export function CtaSection({ lang, dict, contactInfo }: CtaSectionProps) {
               </Button>
             </LocaleLink>
 
-            <a href={`tel:${contactInfo.phone.replace(/\s/g, "")}`}>
+            <a
+              href={`tel:${contactInfo.phone.replace(/\s/g, "")}`}
+              onClick={() => track("phone_click", { location: "cta_section" })}
+            >
               <Button
                 variant="outline"
                 size="default"
@@ -90,6 +94,7 @@ export function CtaSection({ lang, dict, contactInfo }: CtaSectionProps) {
           <div className="flex flex-col md:flex-row gap-4 justify-start items-stretch">
             <a
               href={`tel:${contactInfo.phone.replace(/\s/g, "")}`}
+              onClick={() => track("phone_click", { location: "cta_section" })}
               className="bg-white border border-slate-200 shadow-sm hover:shadow-md p-6 rounded-xl hover:border-primary-300 transition-all duration-300 group relative overflow-hidden max-w-md w-full"
             >
               <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">{dict.phoneCard?.title ?? "Telefon Direct"}</div>
@@ -100,12 +105,13 @@ export function CtaSection({ lang, dict, contactInfo }: CtaSectionProps) {
                 </span>
               </div>
               <div className="text-xs text-slate-500">
-                {dict.phoneCard?.hours ?? "Luni - Vineri 09:00 - 18:00"}
+                {dict.phoneCard?.hours ?? "Luni - Vineri 08:00 - 17:00"}
               </div>
             </a>
 
             <a
               href={`mailto:${contactInfo.email}`}
+              onClick={() => track("email_click", { location: "cta_section" })}
               className="bg-white border border-slate-200 shadow-sm hover:shadow-md p-6 rounded-xl hover:border-primary-300 transition-all duration-300 group relative overflow-hidden max-w-md w-full"
             >
               <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">{dict.emailCard?.title ?? "Email Corespondență"}</div>

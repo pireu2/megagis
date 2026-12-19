@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getDictionary, i18n, type Locale } from "@/lib/i18n";
+import { OG_IMAGE, SITE_URL, getOgLocale } from "@/lib/metadata";
 
 export async function generateStaticParams() {
   return i18n.locales.map((locale) => ({ lang: locale }));
@@ -16,8 +17,18 @@ export async function generateMetadata({
   ) as Locale;
   const dict = await getDictionary(locale);
   const privacyMeta = dict.metadata.privacy || {
-    title: locale === "ro" ? "Politica de Confidențialitate | Megagis" : "Privacy Policy | Megagis",
-    description: locale === "ro" ? "Politica de confidențialitate și protecția datelor Megagis." : "Megagis privacy policy and data protection.",
+    title:
+      locale === "ro"
+        ? "Politica de Confidențialitate | Megagis"
+        : locale === "de"
+          ? "Datenschutzerklärung | Megagis"
+          : "Privacy Policy | Megagis",
+    description:
+      locale === "ro"
+        ? "Politica de confidențialitate și protecția datelor Megagis."
+        : locale === "de"
+          ? "Datenschutzerklärung und Datenschutz von Megagis."
+          : "Megagis privacy policy and data protection.",
   };
 
   return {
@@ -35,24 +46,17 @@ export async function generateMetadata({
     openGraph: {
       title: privacyMeta.title,
       description: privacyMeta.description,
-      url: `https://megagis.ro/${locale}/privacy`,
+      url: `${SITE_URL}/${locale}/privacy`,
       siteName: "Megagis",
       type: "website",
-      locale: locale === "ro" ? "ro_RO" : "en_US",
-      images: [
-        {
-          url: "https://megagis.ro/icon.png",
-          width: 512,
-          height: 512,
-          alt: "Politica de Confidențialitate Megagis",
-        },
-      ],
+      locale: getOgLocale(locale),
+      images: [OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title: privacyMeta.title,
       description: privacyMeta.description,
-      images: ["https://megagis.ro/icon.png"],
+      images: [OG_IMAGE.url],
     },
   };
 }
@@ -71,7 +75,7 @@ export default async function PrivacyPage({
 
   return (
     <div className="flex min-h-screen flex-col bg-white selection:bg-primary-200 selection:text-primary-900">
-      <main className="flex-1 pt-24 md:pt-32 pb-16 md:pb-24 relative overflow-hidden">
+      <div className="flex-1 pt-24 md:pt-32 pb-16 md:pb-24 relative overflow-hidden">
         {/* Square Grid Background */}
         <div className="absolute inset-0 bg-grid-slate-thin opacity-50 pointer-events-none" />
         
@@ -101,7 +105,7 @@ export default async function PrivacyPage({
             ))}
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

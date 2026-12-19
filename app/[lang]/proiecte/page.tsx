@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getDictionary, i18n, type Locale } from "@/lib/i18n";
+import { OG_IMAGE, SITE_URL, getOgLocale } from "@/lib/metadata";
 import { ProjectsPageClient } from "@/components/sections";
 
 export async function generateStaticParams() {
@@ -27,14 +28,23 @@ export async function generateMetadata({
           "topografie retele edilitare",
           "experienta nationala topografie",
         ]
-      : [
-          "cadastral projects",
-          "Megagis portfolio",
-          "PNCCF works",
-          "green space registries UAT",
-          "utility network topography",
-          "national surveying experience",
-        ];
+      : locale === "de"
+        ? [
+            "Katasterprojekte",
+            "Megagis Portfolio",
+            "PNCCF Arbeiten",
+            "Grünflächenkataster UAT",
+            "Versorgungsnetz-Topographie",
+            "nationale Vermessungserfahrung",
+          ]
+        : [
+            "cadastral projects",
+            "Megagis portfolio",
+            "PNCCF works",
+            "green space registries UAT",
+            "utility network topography",
+            "national surveying experience",
+          ];
 
   return {
     title: dict.metadata.projects.title,
@@ -52,24 +62,17 @@ export async function generateMetadata({
     openGraph: {
       title: dict.metadata.projects.title,
       description: dict.metadata.projects.description,
-      url: `https://megagis.ro/${locale}/proiecte`,
+      url: `${SITE_URL}/${locale}/proiecte`,
       siteName: "Megagis",
       type: "website",
-      locale: locale === "ro" ? "ro_RO" : "en_US",
-      images: [
-        {
-          url: "https://megagis.ro/icon.png",
-          width: 512,
-          height: 512,
-          alt: "Portofoliu Proiecte Megagis",
-        },
-      ],
+      locale: getOgLocale(locale),
+      images: [OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title: dict.metadata.projects.title,
       description: dict.metadata.projects.description,
-      images: ["https://megagis.ro/icon.png"],
+      images: [OG_IMAGE.url],
     },
   };
 }

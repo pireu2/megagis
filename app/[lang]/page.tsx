@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getDictionary, i18n, type Locale } from "@/lib/i18n";
+import { OG_IMAGE, SITE_URL, getOgLocale } from "@/lib/metadata";
 import {
   HeroSection,
   SoftwareShowcaseSection,
@@ -60,24 +61,17 @@ export async function generateMetadata({
     openGraph: {
       title: dict.metadata.home.title,
       description: dict.metadata.home.description,
-      url: `https://megagis.ro/${locale}`,
+      url: `${SITE_URL}/${locale}`,
       siteName: "Megagis",
       type: "website",
-      locale: locale === "ro" ? "ro_RO" : "en_US",
-      images: [
-        {
-          url: "https://megagis.ro/icon.png",
-          width: 512,
-          height: 512,
-          alt: "Megagis Digital Topography & GIS Services",
-        },
-      ],
+      locale: getOgLocale(locale),
+      images: [OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title: dict.metadata.home.title,
       description: dict.metadata.home.description,
-      images: ["https://megagis.ro/icon.png"],
+      images: [OG_IMAGE.url],
     },
   };
 }

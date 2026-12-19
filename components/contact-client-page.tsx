@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
+import { track } from "@vercel/analytics";
 import {
   MapPin,
   Phone,
@@ -105,6 +106,7 @@ export function ContactClientPage({
         throw new Error(errorData.error || "Eroare la trimiterea mesajului.");
       }
 
+      track("contact_form_submit", { service: formData.service });
       setIsSubmitted(true);
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : "Eroare la trimiterea mesajului. Te rugăm să încerci din nou.";
@@ -133,7 +135,7 @@ export function ContactClientPage({
   return (
     <div className="flex min-h-screen flex-col bg-white text-slate-900 selection:bg-primary-200 selection:text-primary-900 relative">
       <div className="absolute inset-0 bg-grid-slate-thin opacity-50 pointer-events-none" />
-      <main className="flex-1 pt-28 md:pt-36 pb-16 md:pb-24 relative z-10">
+      <div className="flex-1 pt-28 md:pt-36 pb-16 md:pb-24 relative z-10">
         <div className="container mx-auto px-4 md:px-6 max-w-7xl">
           {/* Header Section */}
           <div className="max-w-3xl mb-12">
@@ -179,7 +181,11 @@ export function ContactClientPage({
               </h2>
               
               <div className="flex flex-col">
-                <a href={`tel:${contactInfo.phone.replace(/\s/g, "")}`} className="flex items-start gap-4 py-4 border-b border-slate-100 last:border-0 group">
+                <a
+                  href={`tel:${contactInfo.phone.replace(/\s/g, "")}`}
+                  onClick={() => track("phone_click", { location: "contact_page" })}
+                  className="flex items-start gap-4 py-4 border-b border-slate-100 last:border-0 group"
+                >
                   <div className="h-10 w-10 rounded-2xl bg-linear-to-br from-primary-500 to-primary-700 text-white flex items-center justify-center shrink-0">
                     <Phone className="w-5 h-5" />
                   </div>
@@ -189,7 +195,11 @@ export function ContactClientPage({
                   </div>
                 </a>
 
-                <a href={`mailto:${contactInfo.email}`} className="flex items-start gap-4 py-4 border-b border-slate-100 last:border-0 group">
+                <a
+                  href={`mailto:${contactInfo.email}`}
+                  onClick={() => track("email_click", { location: "contact_page" })}
+                  className="flex items-start gap-4 py-4 border-b border-slate-100 last:border-0 group"
+                >
                   <div className="h-10 w-10 rounded-2xl bg-linear-to-br from-primary-500 to-primary-700 text-white flex items-center justify-center shrink-0">
                     <Mail className="w-5 h-5" />
                   </div>
@@ -405,7 +415,7 @@ export function ContactClientPage({
             </motion.div>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

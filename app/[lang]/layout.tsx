@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/json-ld";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { i18n, getDictionary, type Locale } from "@/lib/i18n";
+import { OG_IMAGE, SITE_URL, getOgLocale } from "@/lib/metadata";
 import "@/app/globals.css";
 
 export async function generateStaticParams() {
@@ -52,7 +53,7 @@ export async function generateMetadata({
     },
     description: dict.metadata.home.description,
     keywords,
-    metadataBase: new URL("https://megagis.ro"),
+    metadataBase: new URL(SITE_URL),
     alternates: {
       canonical: `/${locale}`,
       languages: {
@@ -65,24 +66,17 @@ export async function generateMetadata({
     openGraph: {
       title: dict.metadata.home.title,
       description: dict.metadata.home.description,
-      url: `https://megagis.ro/${locale}`,
+      url: `${SITE_URL}/${locale}`,
       siteName: "Megagis",
-      locale: locale === "ro" ? "ro_RO" : "en_US",
+      locale: getOgLocale(locale),
       type: "website",
-      images: [
-        {
-          url: "https://megagis.ro/icon.png",
-          width: 512,
-          height: 512,
-          alt: "Megagis Digital Topography & GIS Services",
-        },
-      ],
+      images: [OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title: dict.metadata.home.title,
       description: dict.metadata.home.description,
-      images: ["https://megagis.ro/icon.png"],
+      images: [OG_IMAGE.url],
     },
     robots: {
       index: true,
@@ -122,6 +116,7 @@ export default async function LocaleLayout({
         <Header
           lang={locale}
           dict={{ navigation: dict.navigation, common: dict.common }}
+          phone={dict.footer.contactInfo.phone}
         />
         <main className="flex-1">{children}</main>
         <Footer lang={locale} dict={dict.footer} />

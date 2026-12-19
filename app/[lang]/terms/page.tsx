@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getDictionary, i18n, type Locale } from "@/lib/i18n";
+import { OG_IMAGE, SITE_URL, getOgLocale } from "@/lib/metadata";
 
 export async function generateStaticParams() {
   return i18n.locales.map((locale) => ({ lang: locale }));
@@ -16,8 +17,18 @@ export async function generateMetadata({
   ) as Locale;
   const dict = await getDictionary(locale);
   const termsMeta = dict.metadata.terms || {
-    title: locale === "ro" ? "Termeni și Condiții | Megagis" : "Terms and Conditions | Megagis",
-    description: locale === "ro" ? "Termenii și condițiile de utilizare Megagis." : "Megagis terms and conditions of use.",
+    title:
+      locale === "ro"
+        ? "Termeni și Condiții | Megagis"
+        : locale === "de"
+          ? "Allgemeine Geschäftsbedingungen | Megagis"
+          : "Terms and Conditions | Megagis",
+    description:
+      locale === "ro"
+        ? "Termenii și condițiile de utilizare Megagis."
+        : locale === "de"
+          ? "Nutzungsbedingungen und Geschäftsbedingungen von Megagis."
+          : "Megagis terms and conditions of use.",
   };
 
   return {
@@ -35,24 +46,17 @@ export async function generateMetadata({
     openGraph: {
       title: termsMeta.title,
       description: termsMeta.description,
-      url: `https://megagis.ro/${locale}/terms`,
+      url: `${SITE_URL}/${locale}/terms`,
       siteName: "Megagis",
       type: "website",
-      locale: locale === "ro" ? "ro_RO" : "en_US",
-      images: [
-        {
-          url: "https://megagis.ro/icon.png",
-          width: 512,
-          height: 512,
-          alt: "Termeni și Condiții Megagis",
-        },
-      ],
+      locale: getOgLocale(locale),
+      images: [OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title: termsMeta.title,
       description: termsMeta.description,
-      images: ["https://megagis.ro/icon.png"],
+      images: [OG_IMAGE.url],
     },
   };
 }
@@ -71,7 +75,7 @@ export default async function TermsPage({
 
   return (
     <div className="flex min-h-screen flex-col bg-white selection:bg-primary-200 selection:text-primary-900">
-      <main className="flex-1 pt-24 md:pt-32 pb-16 md:pb-24 relative overflow-hidden">
+      <div className="flex-1 pt-24 md:pt-32 pb-16 md:pb-24 relative overflow-hidden">
         {/* Square Grid Background */}
         <div className="absolute inset-0 bg-grid-slate-thin opacity-50 pointer-events-none" />
         
@@ -101,7 +105,7 @@ export default async function TermsPage({
             ))}
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

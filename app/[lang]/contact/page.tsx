@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getDictionary, i18n, type Locale } from "@/lib/i18n";
+import { OG_IMAGE, SITE_URL, getOgLocale } from "@/lib/metadata";
 import { ContactClientPage } from "@/components/contact-client-page";
 
 export async function generateStaticParams() {
@@ -26,13 +27,21 @@ export async function generateMetadata({
           "telefon Megagis",
           "adresa Megagis Targoviste",
         ]
-      : [
-          "contact Megagis",
-          "cadastral service quote",
-          "surveying consultation",
-          "Megagis phone",
-          "Megagis address Targoviste",
-        ];
+      : locale === "de"
+        ? [
+            "Kontakt Megagis",
+            "Kataster Angebot",
+            "Vermessungsberatung",
+            "Megagis Telefon",
+            "Megagis Adresse Targoviste",
+          ]
+        : [
+            "contact Megagis",
+            "cadastral service quote",
+            "surveying consultation",
+            "Megagis phone",
+            "Megagis address Targoviste",
+          ];
 
   return {
     title: dict.metadata.contact.title,
@@ -50,24 +59,17 @@ export async function generateMetadata({
     openGraph: {
       title: dict.metadata.contact.title,
       description: dict.metadata.contact.description,
-      url: `https://megagis.ro/${locale}/contact`,
+      url: `${SITE_URL}/${locale}/contact`,
       siteName: "Megagis",
       type: "website",
-      locale: locale === "ro" ? "ro_RO" : "en_US",
-      images: [
-        {
-          url: "https://megagis.ro/icon.png",
-          width: 512,
-          height: 512,
-          alt: "Contact Megagis",
-        },
-      ],
+      locale: getOgLocale(locale),
+      images: [OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title: dict.metadata.contact.title,
       description: dict.metadata.contact.description,
-      images: ["https://megagis.ro/icon.png"],
+      images: [OG_IMAGE.url],
     },
   };
 }

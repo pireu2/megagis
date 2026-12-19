@@ -31,7 +31,9 @@ export function proxy(request: NextRequest) {
     }
   }
 
-  const newUrl = new URL(`/${detectedLocale}${pathname}`, request.url);
+  const targetPath =
+    pathname === "/" ? `/${detectedLocale}` : `/${detectedLocale}${pathname}`;
+  const newUrl = new URL(targetPath, request.url);
   newUrl.search = request.nextUrl.search;
 
   return NextResponse.redirect(newUrl);

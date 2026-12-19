@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Menu, ArrowRight } from "lucide-react";
+import { Menu, ArrowRight, Phone } from "lucide-react";
+import { track } from "@vercel/analytics";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -21,9 +22,10 @@ interface MobileNavProps {
     navigation: NavigationDict;
     common: CommonDict;
   };
+  phone?: string;
 }
 
-export function MobileNav({ lang, dict }: MobileNavProps) {
+export function MobileNav({ lang, dict, phone }: MobileNavProps) {
   const [open, setOpen] = useState(false);
 
   const navItems = [
@@ -94,7 +96,7 @@ export function MobileNav({ lang, dict }: MobileNavProps) {
             ))}
 
             {/* Accent Contact CTA Button */}
-            <div className="pt-3">
+            <div className="pt-3 space-y-2.5">
               <LocaleLink
                 href="/contact"
                 lang={lang}
@@ -110,6 +112,20 @@ export function MobileNav({ lang, dict }: MobileNavProps) {
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Button>
               </LocaleLink>
+              {phone && (
+                <a
+                  href={`tel:${phone.replace(/\s/g, "")}`}
+                  onClick={() => {
+                    track("phone_click", { location: "mobile_nav" });
+                    setOpen(false);
+                  }}
+                  data-testid="mobile-nav-call-btn"
+                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 text-sm font-semibold transition-colors"
+                >
+                  <Phone className="h-4 w-4 text-primary-600" />
+                  <span>{phone}</span>
+                </a>
+              )}
             </div>
           </nav>
         </div>

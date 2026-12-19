@@ -16,11 +16,6 @@ const staticRoutes = [
 ];
 
 const serviceSlugs = [
-  "cadastru",
-  "topografie",
-  "gis",
-  "urbanism",
-  "consultanta",
   "cadastru-sistematic",
   "topografie-geodezie",
   "gis-cartografie",

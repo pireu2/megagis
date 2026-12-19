@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getDictionary, i18n, type Locale } from "@/lib/i18n";
+import { OG_IMAGE, SITE_URL, getOgLocale } from "@/lib/metadata";
 import { ServicesView } from "./services-view";
 
 export async function generateStaticParams() {
@@ -29,16 +30,27 @@ export async function generateMetadata({
           "masuratori topografice",
           "Megagis",
         ]
-      : [
-          "cadastral services",
-          "systematic cadastre",
-          "engineering topography",
-          "GIS systems",
-          "green space register",
-          "urban planning consulting",
-          "topographical surveys",
-          "Megagis",
-        ];
+      : locale === "de"
+        ? [
+            "Katasterdienstleistungen",
+            "systematisches Kataster",
+            "Ingenieurtopographie",
+            "GIS-Systeme",
+            "Grünflächenkataster",
+            "Stadtplanungsberatung",
+            "topographische Vermessung",
+            "Megagis",
+          ]
+        : [
+            "cadastral services",
+            "systematic cadastre",
+            "engineering topography",
+            "GIS systems",
+            "green space register",
+            "urban planning consulting",
+            "topographical surveys",
+            "Megagis",
+          ];
 
   return {
     title: dict.metadata.services.title,
@@ -56,24 +68,17 @@ export async function generateMetadata({
     openGraph: {
       title: dict.metadata.services.title,
       description: dict.metadata.services.description,
-      url: `https://megagis.ro/${locale}/servicii`,
+      url: `${SITE_URL}/${locale}/servicii`,
       siteName: "Megagis",
       type: "website",
-      locale: locale === "ro" ? "ro_RO" : "en_US",
-      images: [
-        {
-          url: "https://megagis.ro/icon.png",
-          width: 512,
-          height: 512,
-          alt: "Megagis Servicii Topografie & Cadastru",
-        },
-      ],
+      locale: getOgLocale(locale),
+      images: [OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title: dict.metadata.services.title,
       description: dict.metadata.services.description,
-      images: ["https://megagis.ro/icon.png"],
+      images: [OG_IMAGE.url],
     },
   };
 }

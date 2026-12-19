@@ -1,7 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import { Phone } from "lucide-react";
 import { motion } from "framer-motion";
+import { track } from "@vercel/analytics";
 import { LocaleLink } from "@/components/locale-link";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { MobileNav } from "@/components/mobile-nav";
@@ -14,9 +16,10 @@ interface HeaderProps {
     navigation: NavigationDict;
     common: CommonDict;
   };
+  phone?: string;
 }
 
-export function Header({ lang, dict }: HeaderProps) {
+export function Header({ lang, dict, phone }: HeaderProps) {
   const navItems = [
     { href: "/", label: dict.navigation.home },
     { href: "/servicii", label: dict.navigation.services },
@@ -81,8 +84,19 @@ export function Header({ lang, dict }: HeaderProps) {
             </LocaleLink>
           </div>
 
-          {/* Mobile Menu */}
-          <MobileNav lang={lang} dict={dict} />
+          {/* Mobile Quick Call + Menu */}
+          {phone && (
+            <a
+              href={`tel:${phone.replace(/\s/g, "")}`}
+              onClick={() => track("phone_click", { location: "mobile_header" })}
+              data-testid="mobile-header-call-btn"
+              aria-label={phone}
+              className="lg:hidden inline-flex items-center justify-center h-9 w-9 rounded-lg border border-primary-200 bg-primary-50/80 text-primary-700 hover:bg-primary-100 transition-colors"
+            >
+              <Phone className="h-4 w-4" />
+            </a>
+          )}
+          <MobileNav lang={lang} dict={dict} phone={phone} />
         </div>
       </div>
     </motion.header>

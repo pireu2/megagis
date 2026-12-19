@@ -2,6 +2,7 @@
 
 import { MapPin, Phone, Mail } from "lucide-react";
 import Image from "next/image";
+import { track } from "@vercel/analytics";
 import { LocaleLink } from "@/components/locale-link";
 import type { Locale, FooterDict } from "@/lib/i18n";
 
@@ -65,7 +66,7 @@ export function Footer({ lang, dict }: FooterProps) {
             <ul className="space-y-3">
               <li>
                 <LocaleLink
-                  href="/servicii#cadastru-sistematic"
+                  href="/servicii/cadastru-sistematic"
                   lang={lang}
                   className="text-sm text-slate-600 hover:text-primary-600 transition-colors font-medium flex items-center gap-2 group"
                 >
@@ -75,7 +76,7 @@ export function Footer({ lang, dict }: FooterProps) {
               </li>
               <li>
                 <LocaleLink
-                  href="/servicii#topografie-geodezie"
+                  href="/servicii/topografie-geodezie"
                   lang={lang}
                   className="text-sm text-slate-600 hover:text-primary-600 transition-colors font-medium flex items-center gap-2 group"
                 >
@@ -85,7 +86,7 @@ export function Footer({ lang, dict }: FooterProps) {
               </li>
               <li>
                 <LocaleLink
-                  href="/servicii#gis-cartografie"
+                  href="/servicii/gis-cartografie"
                   lang={lang}
                   className="text-sm text-slate-600 hover:text-primary-600 transition-colors font-medium flex items-center gap-2 group"
                 >
@@ -95,7 +96,7 @@ export function Footer({ lang, dict }: FooterProps) {
               </li>
               <li>
                 <LocaleLink
-                  href="/servicii#registrul-spatiilor-verzi"
+                  href="/servicii/registrul-spatiilor-verzi"
                   lang={lang}
                   className="text-sm text-slate-600 hover:text-primary-600 transition-colors font-medium flex items-center gap-2 group"
                 >
@@ -105,7 +106,7 @@ export function Footer({ lang, dict }: FooterProps) {
               </li>
               <li>
                 <LocaleLink
-                  href="/servicii#consultanta-tehnica"
+                  href="/servicii/consultanta-tehnica"
                   lang={lang}
                   className="text-sm text-slate-600 hover:text-primary-600 transition-colors font-medium flex items-center gap-2 group"
                 >
@@ -181,6 +182,7 @@ export function Footer({ lang, dict }: FooterProps) {
               </div>
               <a
                 href={`tel:${dict.contactInfo.phone.replace(/\s/g, "")}`}
+                onClick={() => track("phone_click", { location: "footer" })}
                 className="glass-card block p-4 rounded-lg border border-slate-200 hover:border-primary-300 transition-colors group relative overflow-hidden"
               >
                 <div className="flex items-center gap-3">
@@ -192,6 +194,7 @@ export function Footer({ lang, dict }: FooterProps) {
               </a>
               <a
                 href={`mailto:${dict.contactInfo.email}`}
+                onClick={() => track("email_click", { location: "footer" })}
                 className="glass-card block p-4 rounded-lg border border-slate-200 hover:border-primary-300 transition-colors group relative overflow-hidden"
               >
                 <div className="flex items-center gap-3">

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getDictionary, i18n, type Locale } from "@/lib/i18n";
+import { OG_IMAGE, SITE_URL, getOgLocale } from "@/lib/metadata";
 import { AboutPageClient } from "@/components/sections";
 
 export async function generateStaticParams() {
@@ -28,14 +29,23 @@ export async function generateMetadata({
           "echipamente topografice",
           "Targoviste",
         ]
-      : [
-          "Megagis team",
-          "about Megagis",
-          "surveying experience",
-          "cadastral expertise",
-          "digital topography",
-          "surveying equipment",
-        ];
+      : locale === "de"
+        ? [
+            "Megagis Team",
+            "über Megagis",
+            "Vermessungserfahrung",
+            "Katasterexpertise",
+            "digitale Topographie",
+            "Vermessungsausrüstung",
+          ]
+        : [
+            "Megagis team",
+            "about Megagis",
+            "surveying experience",
+            "cadastral expertise",
+            "digital topography",
+            "surveying equipment",
+          ];
 
   return {
     title: dict.metadata.about.title,
@@ -53,24 +63,17 @@ export async function generateMetadata({
     openGraph: {
       title: dict.metadata.about.title,
       description: dict.metadata.about.description,
-      url: `https://megagis.ro/${locale}/despre-noi`,
+      url: `${SITE_URL}/${locale}/despre-noi`,
       siteName: "Megagis",
       type: "website",
-      locale: locale === "ro" ? "ro_RO" : "en_US",
-      images: [
-        {
-          url: "https://megagis.ro/icon.png",
-          width: 512,
-          height: 512,
-          alt: "Despre Megagis",
-        },
-      ],
+      locale: getOgLocale(locale),
+      images: [OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title: dict.metadata.about.title,
       description: dict.metadata.about.description,
-      images: ["https://megagis.ro/icon.png"],
+      images: [OG_IMAGE.url],
     },
   };
 }

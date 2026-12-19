@@ -120,7 +120,7 @@ export function ProjectsPageClient({ dict }: ProjectsPageClientProps) {
   ];
 
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-900 relative pt-28 pb-24 overflow-hidden">
+    <div className="min-h-screen bg-slate-50 text-slate-900 relative pt-28 pb-24 overflow-hidden">
       {/* Swiss Grid Background */}
       <div className="absolute inset-0 bg-grid-slate-thin opacity-50 pointer-events-none" />
 
@@ -456,6 +456,6 @@ export function ProjectsPageClient({ dict }: ProjectsPageClientProps) {
           </div>
         )}
       </AnimatePresence>
-    </main>
+    </div>
   );
 }

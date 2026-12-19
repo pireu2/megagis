@@ -50,7 +50,7 @@ export function FaqClient({ lang, dict }: FaqClientProps) {
 
   return (
     <div className="flex min-h-screen flex-col bg-white text-slate-900 selection:bg-primary-200 selection:text-primary-900">
-      <main className="flex-1 pt-28 md:pt-36 pb-16 md:pb-24 relative overflow-hidden">
+      <div className="flex-1 pt-28 md:pt-36 pb-16 md:pb-24 relative overflow-hidden">
         {/* Faint Swiss Mathematical Grid Background */}
         <div className="absolute inset-0 bg-grid-slate-thin opacity-50 pointer-events-none" />
 
@@ -227,7 +227,7 @@ export function FaqClient({ lang, dict }: FaqClientProps) {
             </div>
           </motion.div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

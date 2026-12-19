@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { getDictionary, i18n, type Locale, type ServicesPageDict } from "@/lib/i18n";
+import { OG_IMAGE, SITE_URL, getOgLocale } from "@/lib/metadata";
 import { ServiceDetailView } from "./service-detail-view";
 
 const canonicalMap: Record<
@@ -56,7 +57,7 @@ export async function generateMetadata({
 
   const title = metaDetail?.title || `${category.title} | Megagis`;
   const description = metaDetail?.description || category.description;
-  const canonicalUrl = `https://megagis.ro/${locale}/servicii/${mapped.canonical}`;
+  const canonicalUrl = `${SITE_URL}/${locale}/servicii/${mapped.canonical}`;
 
   return {
     title,
@@ -75,8 +76,15 @@ export async function generateMetadata({
       description,
       url: canonicalUrl,
       type: "website",
-      locale: locale === "ro" ? "ro_RO" : "en_US",
+      locale: getOgLocale(locale),
       siteName: "Megagis",
+      images: [OG_IMAGE],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [OG_IMAGE.url],
     },
   };
 }
