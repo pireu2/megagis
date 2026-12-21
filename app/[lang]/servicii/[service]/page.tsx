@@ -112,15 +112,68 @@ export default async function ServicePage({
 
   const dict = await getDictionary(locale);
   const item = dict.servicesPage.categories[mapped.key];
+  const serviceUrl = `${SITE_URL}/${locale}/servicii/${mapped.canonical}`;
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: dict.navigation.home,
+        item: `${SITE_URL}/${locale}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: dict.navigation.services,
+        item: `${SITE_URL}/${locale}/servicii`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: item.title,
+        item: serviceUrl,
+      },
+    ],
+  };
+
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${serviceUrl}#service`,
+    name: item.title,
+    description: item.description,
+    url: serviceUrl,
+    provider: {
+      "@id": `${SITE_URL}/#organization`,
+    },
+    areaServed: [
+      { "@type": "City", name: "Târgoviște" },
+      { "@type": "AdministrativeArea", name: "Dâmbovița" },
+      { "@type": "Country", name: "Romania" },
+    ],
+  };
 
   return (
-    <ServiceDetailView
-      lang={locale}
-      canonicalSlug={mapped.canonical}
-      item={item}
-      allCategories={dict.servicesPage.categories}
-      ctaDict={dict.ctaSection}
-      contactInfo={dict.footer.contactInfo}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <ServiceDetailView
+        lang={locale}
+        canonicalSlug={mapped.canonical}
+        item={item}
+        allCategories={dict.servicesPage.categories}
+        ctaDict={dict.ctaSection}
+        contactInfo={dict.footer.contactInfo}
+      />
+    </>
   );
 }

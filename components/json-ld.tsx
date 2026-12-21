@@ -10,6 +10,7 @@ const jsonLdCopy: Record<
     alternateName: string;
     description: string;
     catalogName: string;
+    knowsAbout: string[];
     services: Array<{ name: string; description: string }>;
   }
 > = {
@@ -18,6 +19,16 @@ const jsonLdCopy: Record<
     description:
       "Servicii profesionale de cadastru, intabulare, ridicări topografice și sisteme GIS pentru sectorul privat și instituții publice din România.",
     catalogName: "Servicii Megagis",
+    knowsAbout: [
+      "Cadastru și Intabulare",
+      "Dezmembrări și Alipiri Terenuri",
+      "Topografie Inginerească",
+      "Trasări Limite Proprietate",
+      "Cadastru Sistematic (PNCCF)",
+      "Registrul Spațiilor Verzi (RSV)",
+      "Sisteme GIS și WebGIS",
+      "Măsurători GNSS RTK",
+    ],
     services: [
       {
         name: "Cadastru Sistematic (PNCCF)",
@@ -51,6 +62,16 @@ const jsonLdCopy: Record<
     description:
       "Professional cadastral, land registration, topographical surveying, and GIS services for the private sector and public institutions in Romania.",
     catalogName: "Megagis Services",
+    knowsAbout: [
+      "Cadastre and Land Registration",
+      "Land Subdivision and Parcel Merging",
+      "Engineering Topography",
+      "Boundary Staking",
+      "Systematic Cadastre (PNCCF)",
+      "Green Space Register (RSV)",
+      "GIS and WebGIS Systems",
+      "GNSS RTK Surveying",
+    ],
     services: [
       {
         name: "Systematic Cadastre (PNCCF)",
@@ -84,6 +105,16 @@ const jsonLdCopy: Record<
     description:
       "Professionelle Dienstleistungen für Kataster, Grundbucheintragung, topographische Vermessung und GIS-Systeme für den Privatsektor und öffentliche Institutionen in Rumänien.",
     catalogName: "Megagis Dienstleistungen",
+    knowsAbout: [
+      "Kataster und Grundbucheintragung",
+      "Grundstücksteilung und -vereinigung",
+      "Ingenieurtopographie",
+      "Grenzabsteckung",
+      "Systematisches Kataster (PNCCF)",
+      "Grünflächenkataster (RSV)",
+      "GIS- und WebGIS-Systeme",
+      "GNSS-RTK-Vermessung",
+    ],
     services: [
       {
         name: "Systematisches Kataster (PNCCF)",
@@ -155,9 +186,29 @@ export function JsonLd({ lang }: JsonLdProps) {
         closes: "17:00",
       },
     ],
-    areaServed: {
-      "@type": "Country",
-      name: "Romania",
+    areaServed: [
+      {
+        "@type": "City",
+        name: "Târgoviște",
+      },
+      {
+        "@type": "AdministrativeArea",
+        name: "Dâmbovița",
+      },
+      {
+        "@type": "Country",
+        name: "Romania",
+      },
+    ],
+    knowsAbout: copy.knowsAbout,
+    hasCredential: {
+      "@type": "EducationalOccupationalCredential",
+      credentialCategory: "ANCPI Class I Authorization",
+      name: "Autorizație ANCPI Clasa I — RO-B-J 2489/2022",
+      recognizedBy: {
+        "@type": "GovernmentOrganization",
+        name: "ANCPI — Agenția Națională de Cadastru și Publicitate Imobiliară",
+      },
     },
     hasOfferCatalog: {
       "@type": "OfferCatalog",

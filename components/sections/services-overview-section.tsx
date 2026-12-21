@@ -72,27 +72,27 @@ export function ServicesOverviewSection({
     {
       key: "cadastral" as const,
       ...dict.cadastral,
-      href: "/servicii#cadastru-sistematic",
+      href: "/servicii/cadastru-sistematic",
     },
     {
       key: "topography" as const,
       ...dict.topography,
-      href: "/servicii#topografie-geodezie",
+      href: "/servicii/topografie-geodezie",
     },
     {
       key: "gis" as const,
       ...dict.gis,
-      href: "/servicii#gis-cartografie",
+      href: "/servicii/gis-cartografie",
     },
     {
       key: "urbanPlanning" as const,
       ...dict.urbanPlanning,
-      href: "/servicii#registrul-spatiilor-verzi",
+      href: "/servicii/registrul-spatiilor-verzi",
     },
     {
       key: "consulting" as const,
       ...dict.consulting,
-      href: "/servicii#consultanta-tehnica",
+      href: "/servicii/consultanta-tehnica",
     },
   ];
 

@@ -21,7 +21,16 @@ import type {
 interface ServicesViewProps {
   lang: Locale;
   dict: ServicesPageDict;
+  viewDetailsLabel: string;
 }
+
+const canonicalSlugByKey = {
+  cadastral: "cadastru-sistematic",
+  topography: "topografie-geodezie",
+  gis: "gis-cartografie",
+  rsv: "registrul-spatiilor-verzi",
+  consulting: "consultanta-tehnica",
+} as const;
 
 const serviceCategoryIcons = {
   cadastral: Map,
@@ -34,6 +43,7 @@ const serviceCategoryIcons = {
 export function ServicesView({
   lang,
   dict,
+  viewDetailsLabel,
 }: ServicesViewProps) {
   const [activeTab, setActiveTab] = useState<string>("cadastral");
 
@@ -249,16 +259,24 @@ export function ServicesView({
                           ))}
                         </ul>
 
-                        <LocaleLink
-                          href="/contact"
-                          lang={lang}
-                          className="mt-8"
-                        >
-                          <span className="inline-flex items-center gap-2 text-primary-600 font-semibold hover:text-primary-700 transition-colors group">
+                        <div className="mt-8 flex flex-wrap items-center gap-6">
+                          <LocaleLink
+                            href={`/servicii/${canonicalSlugByKey[key]}`}
+                            lang={lang}
+                          >
+                            <span className="inline-flex items-center gap-2 text-primary-600 font-semibold hover:text-primary-700 transition-colors group">
+                              {viewDetailsLabel}
+                              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                            </span>
+                          </LocaleLink>
+                          <LocaleLink
+                            href="/contact"
+                            lang={lang}
+                            className="text-sm font-medium text-slate-600 hover:text-slate-900 underline underline-offset-4 transition-colors"
+                          >
                             {item.ctaText}
-                            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                          </span>
-                        </LocaleLink>
+                          </LocaleLink>
+                        </div>
                       </div>
                     </div>
                   </motion.div>

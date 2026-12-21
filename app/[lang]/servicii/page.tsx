@@ -94,5 +94,11 @@ export default async function ServicesPage({
   ) as Locale;
   const dict = await getDictionary(locale);
 
-  return <ServicesView lang={locale} dict={dict.servicesPage} />;
+  return (
+    <ServicesView
+      lang={locale}
+      dict={dict.servicesPage}
+      viewDetailsLabel={dict.servicesOverview.viewFullDetails ?? dict.common.learnMore}
+    />
+  );
 }
