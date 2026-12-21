@@ -146,7 +146,7 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 h1,
@@ -178,7 +178,7 @@ p {
 /* Smooth scrolling and horizontal overflow protection */
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Focus styles */
