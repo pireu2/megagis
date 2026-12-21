@@ -1613,6 +1613,62 @@
               "e-Terra",
               "Land Registry"
             ]
+          },
+          {
+            "id": "top-4",
+            "question": "What documents are required for cadastre and land registration in Târgoviște and Dâmbovița County?",
+            "answer": "For first-time land registration (intabulare), you need the ownership deed (sale-purchase contract, property title, inheritance certificate, court decision, or building permit and acceptance minutes for buildings), owner ID, and a municipal tax certificate. Megagis performs the field survey, prepares the technical dossier, and submits it to OCPI Dâmbovița or any county OCPI office in Romania.",
+            "takeaway": "Ownership deed, ID, and tax certificate—Megagis handles the survey and OCPI Dâmbovița filing end-to-end.",
+            "audience": "b2b",
+            "tags": [
+              "Cadastre Târgoviște",
+              "Land Registration Dâmbovița",
+              "OCPI Dâmbovița",
+              "Documents",
+              "Land Registry"
+            ]
+          },
+          {
+            "id": "top-5",
+            "question": "What does boundary staking (setting out property limits) and building axis layout involve?",
+            "answer": "Boundary staking physically marks property corners on site using stakes or markers according to official Stereo 70 coordinates from the OCPI database, preventing neighbor boundary disputes. We also set out building axes, foundations, and elevation benchmarks on construction sites using GNSS RTK and millimeter-precision robotic total stations.",
+            "takeaway": "Exact physical marking of Land Registry boundaries and construction axes to prevent disputes and site errors.",
+            "audience": "b2b",
+            "tags": [
+              "Boundary Staking",
+              "Setting Out",
+              "Building Axes",
+              "Stereo 70",
+              "GNSS RTK"
+            ]
+          },
+          {
+            "id": "top-6",
+            "question": "When is an OCPI-endorsed topographical survey required for a Building Permit (DTAC)?",
+            "answer": "An OCPI-endorsed topographical survey is requested via the Urban Planning Certificate for obtaining a Building Permit (DTAC/PAC), utility connections, or PUZ/PUD zoning plans. We survey parcel boundaries, existing structures, utility lines, and ground elevations in Stereo 70, then obtain the OCPI endorsement required by the architect.",
+            "takeaway": "An OCPI-endorsed topographical plan is mandatory for DTAC architectural design and Building Permits.",
+            "audience": "b2b",
+            "tags": [
+              "Topographical Survey",
+              "Building Permit",
+              "DTAC",
+              "Site Plan",
+              "OCPI Approval"
+            ]
+          },
+          {
+            "id": "top-7",
+            "question": "How does land subdivision (splitting) or parcel merging work and how long does it take?",
+            "answer": "To split a plot into smaller parcels or merge adjacent plots, the property must already be registered in the Land Registry. Megagis surveys the land, drafts the PAD documentation for the new lots, obtains OCPI approval (7–15 business days depending on standard or urgent processing), and then the deed is notarized.",
+            "takeaway": "The plot must be registered; OCPI issues new cadastral IDs in 7–15 business days before notarization.",
+            "audience": "b2b",
+            "tags": [
+              "Land Subdivision",
+              "Parcel Merging",
+              "Notary",
+              "OCPI",
+              "Cadastral ID"
+            ]
           }
         ]
       },

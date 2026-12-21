@@ -11,7 +11,7 @@
   "hero": {
     "title": "Precizie în Cadastru și Topografie",
     "subtitle": "Soluții GIS Profesionale",
-    "description": "Suntem o firmă din Târgoviște, autorizată ANCPI clasa I. Oferim servicii complete de cadastru, măsurători de topografie și sisteme GIS la nivel național în România.",
+    "description": "Firmă din Târgoviște (Dâmbovița), autorizată ANCPI Clasa I. Oferim servicii complete de cadastru și intabulare, dezmembrări, ridicări topografice, trasări și sisteme GIS la nivel național.",
     "primaryCta": "Solicită Ofertă",
     "secondaryCta": "Descoperă Serviciile",
     "ancpiBadge": "ANCPI Clasa I",
@@ -408,11 +408,11 @@
   "metadata": {
     "home": {
       "title": "Megagis | Servicii Cadastru, Topografie și GIS România",
-      "description": "Servicii profesionale de cadastru, intabulare, ridicări topografice și sisteme GIS pentru sectorul privat și instituții publice din România."
+      "description": "Firmă autorizată ANCPI Clasa I în Târgoviște, Dâmbovița și la nivel național: cadastru, intabulare, dezmembrări, ridicări topografice, trasări și sisteme GIS."
     },
     "services": {
       "title": "Servicii | Megagis",
-      "description": "Descoperă gama completă de servicii cadastrale, topografice și GIS oferite de Megagis."
+      "description": "Servicii complete de cadastru și intabulare, dezmembrări, ridicări topografice pentru autorizație de construire, trasări, PNCCF, RSV și GIS în Târgoviște, Dâmbovița și România."
     },
     "about": {
       "title": "Despre Noi | Megagis",
@@ -424,7 +424,7 @@
     },
     "faq": {
       "title": "Întrebări Frecvente (FAQ) | Megagis",
-      "description": "Răspunsuri clare și detaliate despre Cadastru Sistematic (PNCCF), Registrul Spațiilor Verzi (RSV), Topografie, GIS și achiziții publice."
+      "description": "Răspunsuri clare despre cadastru și intabulare în Târgoviște/Dâmbovița, dezmembrări, trasări, ridicări topografice pentru autorizație de construire, PNCCF, RSV și GIS."
     },
     "projects": {
       "title": "Portofoliu Proiecte & Experiență Națională | Megagis",
@@ -445,7 +445,7 @@
       },
       "topografie-geodezie": {
         "title": "Topografie Inginerească & Geodezie | Megagis",
-        "description": "Ridicări topografice de înaltă precizie pentru PUG/PUZ/PAC, trasări axare, profile longitudinale și măsurători GNSS RTK dublă frecvență."
+        "description": "Ridicări topografice pentru autorizație de construire (DTAC/PAC), planuri de situație vizate OCPI, trasări limite proprietate și axe construcții în Târgoviște, Dâmbovița și național."
       },
       "gis-cartografie": {
         "title": "Sisteme GIS & Cartografie Digitală | Megagis",
@@ -942,6 +942,62 @@
               "PAD",
               "e-Terra",
               "Carte Funciară"
+            ]
+          },
+          {
+            "id": "top-4",
+            "question": "De ce acte am nevoie pentru cadastru și intabulare în Târgoviște și județul Dâmbovița?",
+            "answer": "Pentru cadastru și intabulare (prima înscriere în Carte Funciară) sunt necesare: actul de proprietate în original sau copie legalizată (contract de vânzare-cumpărare, titlu de proprietate, certificat de moștenitor, hotărâre judecătorească sau autorizație de construire și proces-verbal de recepție pentru construcții), actul de identitate al proprietarului și certificatul fiscal eliberat de primărie. Echipa Megagis realizează măsurătoarea în teren, întocmește documentația tehnică și o depune la OCPI Dâmbovița sau la orice OCPI din țară.",
+            "takeaway": "Act de proprietate, CI și certificat fiscal — de măsurători și depunerea la OCPI Dâmbovița ne ocupăm integral.",
+            "audience": "b2b",
+            "tags": [
+              "Cadastru Târgoviște",
+              "Intabulare Dâmbovița",
+              "Acte cadastru",
+              "OCPI Dâmbovița",
+              "Carte Funciară"
+            ]
+          },
+          {
+            "id": "top-5",
+            "question": "Ce presupune trasarea limitelor de proprietate (înțărușarea) și a axelor de construcție?",
+            "answer": "Trasarea limitelor de proprietate (înțărușarea) constă în materializarea fizică pe teren, cu țăruși metalici sau borne, a colțurilor terenului conform coordonatelor oficiale Stereo 70 din baza de date OCPI, eliminând litigiile de vecinătate. De asemenea, executăm trasarea axelor de construcții, a fundațiilor și a cotelor de nivel pe șantier cu echipamente GNSS RTK și stații totale robotizate de precizie milimetrică.",
+            "takeaway": "Materializăm exact limitele din Carte Funciară și axele construcțiilor pentru a preveni erori și litigii.",
+            "audience": "b2b",
+            "tags": [
+              "Trasare limite proprietate",
+              "Înțărușare teren",
+              "Trasare axe",
+              "Stereo 70",
+              "GNSS RTK"
+            ]
+          },
+          {
+            "id": "top-6",
+            "question": "Când este necesară o ridicare topografică pentru autorizație de construire (DTAC) și avizul OCPI?",
+            "answer": "Ridicarea topografică avizată OCPI este solicitată prin Certificatul de Urbanism pentru obținerea Autorizației de Construire (DTAC/PAC), pentru branșamente la rețele de utilități sau pentru documentații PUZ/PUD. Măsurăm limitele terenului, construcțiile existente, rețelele edilitare și cotele de nivel în sistem Stereo 70, apoi obținem viza OCPI necesară arhitectului pentru proiectare.",
+            "takeaway": "Planul topografic avizat OCPI este baza obligatorie pentru proiectul DTAC și Autorizația de Construire.",
+            "audience": "b2b",
+            "tags": [
+              "Ridicare topografică",
+              "Autorizație de construire",
+              "DTAC",
+              "Plan de situație",
+              "Aviz OCPI"
+            ]
+          },
+          {
+            "id": "top-7",
+            "question": "Cum funcționează dezmembrarea (parcelarea) sau alipirea unui teren și cât durează?",
+            "answer": "Pentru a fi dezmembrat în loturi mai mici sau alipit cu un teren învecinat, imobilul trebuie să fie deja intabulat (să aibă număr cadastral și Carte Funciară). Megagis măsoară terenul și întocmește documentația cadastrală PAD pentru noile loturi, obține recepția de la OCPI (7–15 zile lucrătoare, în funcție de regim normal sau urgență), iar apoi actul de dezmembrare sau alipire se autentifică la notar.",
+            "takeaway": "Terenul trebuie intabulat; OCPI avizează noile numere cadastrale în 7–15 zile, urmat de actul notarial.",
+            "audience": "b2b",
+            "tags": [
+              "Dezmembrare teren",
+              "Alipire teren",
+              "Parcelare",
+              "Notar",
+              "OCPI"
             ]
           }
         ]

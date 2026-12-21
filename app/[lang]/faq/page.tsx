@@ -26,6 +26,11 @@ export async function generateMetadata({
           "PNCCF intrebari",
           "registrul spatiilor verzi intrebari",
           "gis intrebari",
+          "intabulare Targoviste",
+          "cadastru Dambovita",
+          "dezmembrare teren",
+          "trasare limite proprietate",
+          "ridicare topografica autorizatie construire",
           "Megagis FAQ",
         ]
       : locale === "de"

@@ -1594,7 +1594,7 @@
         "id": "Topografie",
         "name": "Topographie und hochpräzise Vermessungen",
         "description": "Topografische Vermessungen, robotische Totalstationen, Landregistrierung, Unterteilung und Absteckung.",
-        "iconName": "Kompass",
+        "iconName": "Compass",
         "items": [
           {
             "id": "Top-1",
@@ -1637,6 +1637,62 @@
               "e-Terra",
               "Grundbuchamt"
             ]
+          },
+          {
+            "id": "Top-4",
+            "question": "Welche Unterlagen werden für Kataster und Grundbucheintragung in Târgoviște und Dâmbovița benötigt?",
+            "answer": "Für die erstmalige Grundbucheintragung benötigen Sie den Eigentumsnachweis (Kaufvertrag, Eigentumstitel, Erbschein, Gerichtsbeschluss oder Baugenehmigung samt Abnahmeprotokoll), den Personalausweis des Eigentümers und eine steuerliche Unbedenklichkeitsbescheinigung der Gemeinde. Megagis übernimmt die Vermessung vor Ort, erstellt die technische Dokumentation und reicht sie beim OCPI Dâmbovița oder landesweit ein.",
+            "takeaway": "Eigentumsnachweis, Ausweis und Steuerbescheinigung – Vermessung und OCPI-Einreichung übernimmt Megagis komplett.",
+            "audience": "b2b",
+            "tags": [
+              "Kataster Târgoviște",
+              "Grundbuch Dâmbovița",
+              "OCPI Dâmbovița",
+              "Unterlagen",
+              "Grundbuchamt"
+            ]
+          },
+          {
+            "id": "Top-5",
+            "question": "Was umfasst die Grenzabsteckung (Grundstücksgrenzen) und die Bauachsenabsteckung?",
+            "answer": "Bei der Grenzabsteckung werden Grundstücksecken gemäß den offiziellen Stereo-70-Koordinaten der OCPI-Datenbank physisch vor Ort markiert, um Nachbarschaftsstreitigkeiten zu vermeiden. Zudem übernehmen wir die Absteckung von Bauachsen, Fundamenten und Höhenpunkten mit GNSS RTK und millimetergenauen robotischen Totalstationen.",
+            "takeaway": "Exakte Markierung von Grundbuchgrenzen und Bauachsen vor Ort zur Vermeidung von Fehlern und Streitigkeiten.",
+            "audience": "b2b",
+            "tags": [
+              "Grenzabsteckung",
+              "Absteckung",
+              "Bauachsen",
+              "Stereo 70",
+              "GNSS RTK"
+            ]
+          },
+          {
+            "id": "Top-6",
+            "question": "Wann ist eine OCPI-geprüfte topographische Vermessung für eine Baugenehmigung (DTAC) erforderlich?",
+            "answer": "Eine OCPI-geprüfte topographische Vermessung wird im Städtebauzertifikat für Baugenehmigungen (DTAC/PAC), Versorgungsanschlüsse oder PUZ/PUD-Planungen verlangt. Wir erfassen Grundstücksgrenzen, Bestandsgebäude, Versorgungsleitungen und Höhenkoten im System Stereo 70 und holen die OCPI-Freigabe für den Architekten ein.",
+            "takeaway": "Der OCPI-geprüfte Lageplan ist Pflichtgrundlage für DTAC-Planung und Baugenehmigung.",
+            "audience": "b2b",
+            "tags": [
+              "Topographische Vermessung",
+              "Baugenehmigung",
+              "DTAC",
+              "Lageplan",
+              "OCPI-Freigabe"
+            ]
+          },
+          {
+            "id": "Top-7",
+            "question": "Wie funktioniert die Grundstücksteilung oder -vereinigung und wie lange dauert sie?",
+            "answer": "Für eine Teilung in kleinere Parzellen oder eine Vereinigung benachbarter Grundstücke muss das Grundstück bereits im Grundbuch eingetragen sein. Megagis vermisst die Fläche, erstellt die PAD-Unterlagen für die neuen Flurstücke, holt die OCPI-Genehmigung ein (7–15 Werktage je nach Verfahren) und anschließend erfolgt die notarielle Beurkundung.",
+            "takeaway": "Das Grundstück muss eingetragen sein; die OCPI-Bearbeitung dauert 7–15 Werktage vor dem Notartermin.",
+            "audience": "b2b",
+            "tags": [
+              "Grundstücksteilung",
+              "Grundstücksvereinigung",
+              "Notar",
+              "OCPI",
+              "Katasternummer"
+            ]
           }
         ]
       },
@@ -1644,7 +1700,7 @@
         "id": "gis",
         "name": "GIS- und Geoinformatik-Softwarelösungen",
         "description": "Benutzerdefinierte WebGIS-Anwendungen, ArcGIS Enterprise-Server, MapSys und Multiformat-Exporte.",
-        "iconName": "Karte",
+        "iconName": "Map",
         "items": [
           {
             "id": "gis-1",

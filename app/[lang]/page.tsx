@@ -32,6 +32,8 @@ export async function generateMetadata({
     keywords = [
       "cadastru", "topografie", "GIS", "intabulare", "cadastru sistematic",
       "PNCCF", "registrul spatiilor verzi", "masuratori topografice", "geodezie", "Megagis",
+      "cadastru Targoviste", "intabulare Dambovita", "dezmembrare teren",
+      "trasare limite proprietate", "ridicare topografica autorizatie construire",
     ];
   } else if (locale === "de") {
     keywords = [
