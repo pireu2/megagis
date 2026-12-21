@@ -149,6 +149,32 @@ body {
   overflow-x: hidden;
 }
 
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.shadow-card-subtle {
+  box-shadow:
+    0 1px 1px rgba(15, 23, 42, 0.04),
+    0 2px 4px rgba(15, 23, 42, 0.04),
+    0 6px 12px rgba(15, 23, 42, 0.04);
+}
+
 /* Smooth scrolling and horizontal overflow protection */
 html {
   scroll-behavior: smooth;

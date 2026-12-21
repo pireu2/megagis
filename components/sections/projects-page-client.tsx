@@ -221,22 +221,17 @@ export function ProjectsPageClient({ dict }: ProjectsPageClientProps) {
         </motion.div>
 
         {/* Filter & Search Bar */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.15 }}
-          className="flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center mb-10"
-        >
+        <div className="flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center mb-10">
           {/* Category Filter Pills */}
           <div className="flex flex-wrap gap-2">
             {categories.map((cat) => (
               <button
                 key={cat.key}
                 onClick={() => setSelectedCategory(cat.key)}
-                className={`px-4 py-2 rounded-lg font-medium text-xs md:text-sm transition-all duration-200 ${
+                className={`px-4 py-2 rounded-lg font-medium text-xs md:text-sm transition-colors duration-150 cursor-pointer ${
                   selectedCategory === cat.key
-                    ? "bg-primary-600 text-white shadow-md shadow-primary-600/20"
-                    : "bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-slate-200"
+                    ? "bg-primary-600 text-white shadow-xs"
+                    : "bg-white text-slate-700 hover:text-slate-900 hover:bg-slate-100 border border-slate-200"
                 }`}
               >
                 {cat.label}
@@ -252,7 +247,7 @@ export function ProjectsPageClient({ dict }: ProjectsPageClientProps) {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={dict.filter.searchPlaceholder}
-              className="w-full pl-10 pr-8 py-2 bg-white border border-slate-200 rounded-lg text-xs md:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all"
+              className="w-full pl-10 pr-8 py-2 bg-white border border-slate-200 rounded-lg text-xs md:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-colors duration-150"
             />
             {searchQuery && (
               <button
@@ -263,29 +258,29 @@ export function ProjectsPageClient({ dict }: ProjectsPageClientProps) {
               </button>
             )}
           </div>
-        </motion.div>
+        </div>
 
         {/* Projects Grid */}
         {filteredProjects.length > 0 ? (
           <AnimatePresence mode="wait">
             <motion.div
               key={selectedCategory + searchQuery}
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.3 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2, ease: [0.32, 0.72, 0, 1] }}
               className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
             >
               {filteredProjects.map((project) => (
                 <div
                   key={project.id}
                   onClick={() => setActiveModalProject(project)}
-                  className="flex flex-col rounded-xl p-6 bg-white border border-slate-200 hover:border-primary-300 transition-all duration-300 group shadow-xs hover:shadow-md cursor-pointer"
+                  className="flex flex-col rounded-xl p-6 bg-white border border-slate-200 hover:border-primary-600/50 transition-colors duration-150 group shadow-card-subtle cursor-pointer"
                 >
                   {/* Card Top Row */}
                   <div className="flex items-center justify-between mb-4 gap-2">
                     <ProjectLogoBadge item={project} />
-                    <span className="flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 shrink-0">
+                    <span className="flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 shrink-0 tabular-nums">
                       <Calendar className="h-3.5 w-3.5 text-slate-400" />
                       {project.year}
                     </span>

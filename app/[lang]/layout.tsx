@@ -47,10 +47,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: {
-      default: dict.metadata.home.title,
-      template: `%s | Megagis`,
-    },
+    title: dict.metadata.home.title,
     description: dict.metadata.home.description,
     keywords,
     metadataBase: new URL(SITE_URL),

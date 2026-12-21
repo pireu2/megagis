@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import {
   Map,
   Compass,
@@ -103,49 +102,26 @@ export function ServicesView({
         <div className="absolute inset-0 bg-grid-slate-thin opacity-50 pointer-events-none" />
 
         <div className="container relative mx-auto px-4 md:px-6">
-          <div className="max-w-4xl text-flush-left mb-16">
-            {/* Top Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="text-xs font-semibold text-primary-600 tracking-wider uppercase mb-3 inline-block"
-            >
+          <div className="max-w-4xl text-flush-left mb-14">
+            <div className="text-xs font-semibold text-primary-600 tracking-wider uppercase mb-3 inline-block">
               {dict.hero.badge}
-            </motion.div>
+            </div>
 
-            {/* Title */}
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="heading-dominant text-slate-900 mb-6 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.08]"
-            >
+            <h1 className="heading-dominant text-slate-900 mb-6 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.08]">
               {dict.hero.title}
-            </motion.h1>
+            </h1>
 
-            {/* Subtitle / Description */}
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-lg md:text-xl text-slate-600 max-w-2xl"
-            >
+            <p className="text-lg md:text-xl text-slate-600 max-w-2xl">
               {dict.hero.description}
-            </motion.p>
+            </p>
           </div>
 
-          {/* Stats Row - Styled consistently with Hero Trust Bar */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="grid grid-cols-2 gap-6 md:gap-12 mt-8 md:mt-12 max-w-xl"
-          >
+          {/* Stats Row */}
+          <div className="grid grid-cols-2 gap-6 md:gap-12 mt-8 md:mt-12 max-w-xl">
             {dict.hero.stats.map((stat, idx) => (
               <div key={idx} className="flex flex-col text-left">
                 <span
-                  className={`text-2xl md:text-4xl font-bold tracking-tight ${
+                  className={`text-2xl md:text-4xl font-bold tracking-tight tabular-nums ${
                     idx === 1 ? "text-primary-600" : "text-slate-900"
                   }`}
                 >
@@ -156,16 +132,16 @@ export function ServicesView({
                 </span>
               </div>
             ))}
-          </motion.div>
+          </div>
         </div>
       </section>
 
       <SectionSeparator />
 
       {/* 2. STICKY CATEGORY NAVIGATION BAR */}
-      <div className="sticky top-20 z-30 bg-white/90 backdrop-blur-xl border-b border-slate-200 shadow-xs py-3">
+      <div className="sticky top-14 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 py-3">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 scroll-smooth">
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 scroll-smooth">
             {categoriesKeys.map((key) => {
               const category = dict.categories[key];
               const Icon = serviceCategoryIcons[key];
@@ -175,10 +151,10 @@ export function ServicesView({
                 <button
                   key={key}
                   onClick={() => scrollToSection(category.id, key)}
-                  className={`flex items-center gap-2 px-4 py-2.5 rounded-full text-xs md:text-sm font-medium whitespace-nowrap transition-all duration-300 cursor-pointer ${
+                  className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs md:text-sm font-medium whitespace-nowrap transition-colors duration-150 cursor-pointer ${
                     isActive
-                      ? "bg-primary-600 text-white shadow-md"
-                      : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"
+                      ? "bg-primary-600 text-white shadow-xs"
+                      : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-slate-900"
                   }`}
                 >
                   <Icon
@@ -206,16 +182,10 @@ export function ServicesView({
               {index > 0 && <SectionSeparator />}
               <section
                 id={item.id}
-                className={`py-16 md:py-24 ${bgClass} scroll-mt-36`}
+                className={`py-16 md:py-24 ${bgClass} scroll-mt-32`}
               >
                 <div className="container mx-auto px-4 md:px-6">
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6, delay: index * 0.1 }}
-                    className="rounded-3xl border border-slate-200/50 bg-white shadow-lg p-8 md:p-10"
-                  >
+                  <div className="rounded-xl border border-slate-200 bg-white shadow-card-subtle p-6 md:p-10">
                     <div className="text-xs font-semibold text-primary-600 tracking-wider uppercase">
                       {item.badge}
                     </div>
@@ -226,13 +196,9 @@ export function ServicesView({
                       {item.description}
                     </p>
 
-                    <div
-                      className={`grid md:grid-cols-2 gap-10 items-start ${
-                        isReversed ? "" : ""
-                      }`}
-                    >
+                    <div className="grid md:grid-cols-2 gap-10 items-start">
                       <div
-                        className={`relative h-72 md:h-96 rounded-3xl overflow-hidden shadow-lg ${
+                        className={`relative h-72 md:h-96 rounded-lg overflow-hidden border border-slate-200/80 bg-slate-100 ${
                           isReversed ? "md:order-2" : "md:order-1"
                         }`}
                       >
@@ -253,33 +219,33 @@ export function ServicesView({
                         <ul className="space-y-4 mb-6">
                           {item.features.map((feature, fIdx) => (
                             <li key={fIdx} className="flex items-start gap-3">
-                              <div className="w-2 h-2 rounded-full bg-primary-500 shrink-0 mt-2" />
+                              <div className="w-2 h-2 rounded-full bg-primary-600 shrink-0 mt-2" />
                               <span className="text-slate-700">{feature}</span>
                             </li>
                           ))}
                         </ul>
 
-                        <div className="mt-8 flex flex-wrap items-center gap-6">
+                        <div className="mt-6 flex flex-wrap items-center gap-6">
                           <LocaleLink
                             href={`/servicii/${canonicalSlugByKey[key]}`}
                             lang={lang}
                           >
-                            <span className="inline-flex items-center gap-2 text-primary-600 font-semibold hover:text-primary-700 transition-colors group">
+                            <span className="inline-flex items-center gap-2 text-primary-600 font-semibold hover:text-primary-700 transition-colors duration-150 group">
                               {viewDetailsLabel}
-                              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                              <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" />
                             </span>
                           </LocaleLink>
                           <LocaleLink
                             href="/contact"
                             lang={lang}
-                            className="text-sm font-medium text-slate-600 hover:text-slate-900 underline underline-offset-4 transition-colors"
+                            className="text-sm font-medium text-slate-600 hover:text-slate-900 underline underline-offset-4 transition-colors duration-150"
                           >
                             {item.ctaText}
                           </LocaleLink>
                         </div>
                       </div>
                     </div>
-                  </motion.div>
+                  </div>
                 </div>
               </section>
             </div>
@@ -290,7 +256,7 @@ export function ServicesView({
       <SectionSeparator />
 
       {/* 4. HARDWARE & SOFTWARE COMPATIBILITY SECTION */}
-      <section className="py-16 md:py-24 bg-slate-50 border-t border-slate-200">
+      <section className="py-16 md:py-24 bg-slate-50">
         <div className="container mx-auto px-4 md:px-6">
           <div className="flex flex-col items-center text-center mb-10">
             <h3 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">
@@ -300,20 +266,19 @@ export function ServicesView({
               {dict.compatibility.subtitle}
             </p>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            {dict.compatibility.badges.map((badge, bIdx) => (
-              <div
-                key={bIdx}
-                className="px-6 py-3 rounded-2xl bg-white border border-slate-200/50 shadow-md text-sm font-bold text-primary-600"
+
+          <div className="flex flex-wrap justify-center gap-3 max-w-4xl mx-auto">
+            {dict.compatibility.badges.map((badge, idx) => (
+              <span
+                key={idx}
+                className="px-4 py-2 rounded-lg bg-white border border-slate-200 text-slate-700 text-sm font-medium"
               >
                 {badge}
-              </div>
+              </span>
             ))}
           </div>
         </div>
       </section>
-
-      <SectionSeparator />
     </div>
   );
 }

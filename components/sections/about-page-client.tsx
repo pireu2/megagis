@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
 import {
   Award,
   ShieldCheck,
@@ -55,65 +54,32 @@ export function AboutPageClient({ dict }: AboutPageClientProps) {
     <div className="flex min-h-screen flex-col bg-white selection:bg-primary-200 selection:text-primary-900">
       {/* ─── 1. HERO SECTION ─────────────────────────────────────── */}
       <section className="relative pt-28 md:pt-36 pb-16 md:pb-24 overflow-hidden bg-white">
-        {/* Grid overlay */}
         <div className="absolute inset-0 bg-grid-slate-thin opacity-50 pointer-events-none" />
-        <div className="absolute inset-0 bg-linear-to-br from-slate-50/80 via-transparent to-white pointer-events-none" />
 
         <div className="container relative mx-auto px-4 md:px-6">
           <div className="max-w-4xl text-flush-left">
-            <motion.span
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="text-xs font-semibold text-primary-600 tracking-wider uppercase mb-3 inline-block"
-            >
+            <span className="text-xs font-semibold text-primary-600 tracking-wider uppercase mb-3 inline-block">
               {dict.hero.badge}
-            </motion.span>
+            </span>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="heading-dominant text-slate-900 mb-6"
-            >
+            <h1 className="heading-dominant text-slate-900 mb-6">
               {dict.hero.title}
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-lg md:text-xl text-slate-600 max-w-2xl leading-relaxed mb-4"
-            >
+            <p className="text-lg md:text-xl text-slate-600 max-w-2xl leading-relaxed mb-4">
               {dict.hero.subtitle}
-            </motion.p>
+            </p>
 
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.25 }}
-              className="text-base text-slate-500 max-w-2xl leading-relaxed"
-            >
+            <p className="text-base text-slate-500 max-w-2xl leading-relaxed">
               {dict.hero.description}
-            </motion.p>
+            </p>
           </div>
 
-          {/* Stats grid - Styled consistently with Hero Trust Bar */}
           <div className="grid grid-cols-2 gap-6 md:gap-12 mt-8 md:mt-12 max-w-xl">
             {dict.stats.map((stat, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.6,
-                  delay: 0.3 + idx * 0.1,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="flex flex-col text-left"
-              >
+              <div key={idx} className="flex flex-col text-left">
                 <span
-                  className={`text-2xl md:text-4xl font-bold tracking-tight ${
+                  className={`text-2xl md:text-4xl font-bold tracking-tight tabular-nums ${
                     idx === 1 ? "text-primary-600" : "text-slate-900"
                   }`}
                 >
@@ -122,7 +88,7 @@ export function AboutPageClient({ dict }: AboutPageClientProps) {
                 <span className="text-xs md:text-sm font-medium text-slate-500 mt-1">
                   {stat.label}
                 </span>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -137,13 +103,7 @@ export function AboutPageClient({ dict }: AboutPageClientProps) {
         <div className="container relative mx-auto px-4 md:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-start">
             {/* Left: narrative */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="lg:col-span-7 space-y-5"
-            >
+            <div className="lg:col-span-7 space-y-5">
               <div className="flex items-center gap-2">
                 <Building2 className="w-4 h-4 text-primary-600" />
                 <span className="text-xs font-semibold text-primary-600 uppercase tracking-wider">
@@ -166,8 +126,8 @@ export function AboutPageClient({ dict }: AboutPageClientProps) {
               </div>
 
               {/* Highlight */}
-              <div className="p-5 rounded-2xl border border-primary-200/50 bg-white flex items-start gap-4 shadow-sm">
-                <div className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-linear-to-br from-primary-500 to-primary-700 text-white shadow-md shrink-0">
+              <div className="p-5 rounded-xl border border-primary-200/80 bg-white flex items-start gap-4 shadow-card-subtle">
+                <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-primary-50 border border-primary-100 text-primary-700 shrink-0">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <div>
@@ -179,19 +139,13 @@ export function AboutPageClient({ dict }: AboutPageClientProps) {
                   </p>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
             {/* Right: legal data card */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.15 }}
-              className="lg:col-span-5"
-            >
-              <div className="h-full p-8 rounded-3xl border border-slate-200/50 bg-white shadow-lg relative overflow-hidden">
+            <div className="lg:col-span-5">
+              <div className="h-full p-6 md:p-8 rounded-xl border border-slate-200 bg-white shadow-card-subtle relative overflow-hidden">
                 <div className="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100">
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-linear-to-br from-primary-500 to-primary-700 text-white shadow-md">
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-primary-50 border border-primary-100 text-primary-700">
                     <FileText className="w-5 h-5" />
                   </div>
                   <div>
@@ -247,14 +201,14 @@ export function AboutPageClient({ dict }: AboutPageClientProps) {
                   {/* Phone */}
                   <a
                     href={`tel:${dict.profile.legalDetails.phone.replace(/\s+/g, "")}`}
-                    className="py-3 border-b border-slate-100 flex items-center gap-2 group hover:text-primary-600 transition-colors"
+                    className="py-3 border-b border-slate-100 flex items-center gap-2 group hover:text-primary-600 transition-colors duration-150"
                   >
                     <Phone className="w-4 h-4 text-primary-600 shrink-0" />
                     <div>
                       <div className="text-xs text-slate-500 uppercase tracking-wider font-medium">
                         {dict.profile.legalDetails.phoneLabel}
                       </div>
-                      <div className="text-sm font-semibold text-slate-900 group-hover:text-primary-600 transition-colors mt-0.5">
+                      <div className="text-sm font-semibold text-slate-900 group-hover:text-primary-600 transition-colors duration-150 mt-0.5 tabular-nums">
                         {dict.profile.legalDetails.phone}
                       </div>
                     </div>
@@ -263,21 +217,21 @@ export function AboutPageClient({ dict }: AboutPageClientProps) {
                   {/* Email */}
                   <a
                     href={`mailto:${dict.profile.legalDetails.email}`}
-                    className="py-3 flex items-center gap-2 group hover:text-primary-600 transition-colors"
+                    className="py-3 flex items-center gap-2 group hover:text-primary-600 transition-colors duration-150"
                   >
                     <Mail className="w-4 h-4 text-primary-600 shrink-0" />
                     <div>
                       <div className="text-xs text-slate-500 uppercase tracking-wider font-medium">
                         {dict.profile.legalDetails.emailLabel}
                       </div>
-                      <div className="text-sm font-semibold text-slate-900 group-hover:text-primary-600 transition-colors mt-0.5 break-all">
+                      <div className="text-sm font-semibold text-slate-900 group-hover:text-primary-600 transition-colors duration-150 mt-0.5 break-all">
                         {dict.profile.legalDetails.email}
                       </div>
                     </div>
                   </a>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -287,16 +241,9 @@ export function AboutPageClient({ dict }: AboutPageClientProps) {
       {/* ─── 3. CERTIFICATIONS ───────────────────────────────────── */}
       <section className="py-16 md:py-24 bg-white relative overflow-hidden">
         <div className="absolute inset-0 bg-grid-slate-thin opacity-50 pointer-events-none" />
-        <div className="absolute inset-0 bg-linear-to-br from-primary-50/30 via-transparent to-white pointer-events-none" />
 
         <div className="container relative mx-auto px-4 md:px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="max-w-3xl mb-16 text-flush-left"
-          >
+          <div className="max-w-3xl mb-14 text-flush-left">
             <span className="text-xs font-semibold text-primary-600 tracking-wider uppercase mb-3 inline-block">
               {dict.certifications.badge}
             </span>
@@ -306,44 +253,34 @@ export function AboutPageClient({ dict }: AboutPageClientProps) {
             <p className="text-lg md:text-xl text-slate-600 max-w-2xl">
               {dict.certifications.subtitle}
             </p>
-          </motion.div>
+          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {dict.certifications.items.map((item, index) => (
-              <motion.div
+              <div
                 key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{
-                  duration: 0.6,
-                  delay: index * 0.1,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="group relative"
+                className="h-full p-6 rounded-xl border border-slate-200 bg-white shadow-card-subtle flex flex-col"
               >
-                <div className="h-full p-8 rounded-3xl border border-slate-200/50 bg-white hover:border-primary-300 transition-all duration-500 relative overflow-hidden group-hover:scale-[1.02] group-hover:shadow-2xl shadow-lg">
-                  <div className="mb-6 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-linear-to-br from-primary-500 to-primary-700 text-white shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-all duration-500">
-                    <Award className="h-8 w-8" />
-                  </div>
-
-                  <span className="text-xs font-mono bg-primary-50 text-primary-700 px-2 py-0.5 rounded-md mb-3 inline-block">
-                    {item.code}
-                  </span>
-
-                  <h3 className="text-xl font-bold mb-2 tracking-tight text-slate-900">
-                    {item.name}
-                  </h3>
-
-                  <div className="text-xs text-slate-500 mb-3 font-medium">
-                    {item.issuer}
-                  </div>
-
-                  <p className="text-sm leading-relaxed text-slate-600">
-                    {item.description}
-                  </p>
+                <div className="mb-5 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-primary-50 border border-primary-100 text-primary-700">
+                  <Award className="h-5 w-5" />
                 </div>
-              </motion.div>
+
+                <span className="text-xs font-mono bg-primary-50 text-primary-700 px-2 py-0.5 rounded-md mb-3 inline-block w-fit tabular-nums">
+                  {item.code}
+                </span>
+
+                <h3 className="text-xl font-bold mb-2 tracking-tight text-slate-900">
+                  {item.name}
+                </h3>
+
+                <div className="text-xs text-slate-500 mb-3 font-medium">
+                  {item.issuer}
+                </div>
+
+                <p className="text-sm leading-relaxed text-slate-600">
+                  {item.description}
+                </p>
+              </div>
             ))}
           </div>
         </div>
@@ -356,13 +293,7 @@ export function AboutPageClient({ dict }: AboutPageClientProps) {
         <div className="absolute inset-0 bg-grid-slate-thin opacity-50 pointer-events-none" />
 
         <div className="container relative mx-auto px-4 md:px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="max-w-3xl mb-16 text-flush-left"
-          >
+          <div className="max-w-3xl mb-14 text-flush-left">
             <span className="text-xs font-semibold text-primary-600 tracking-wider uppercase mb-3 inline-block">
               {dict.equipment.badge}
             </span>
@@ -372,43 +303,33 @@ export function AboutPageClient({ dict }: AboutPageClientProps) {
             <p className="text-lg md:text-xl text-slate-600 max-w-2xl">
               {dict.equipment.subtitle}
             </p>
-          </motion.div>
+          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {equipmentCategories.map(({ key, Icon, data }, index) => (
-              <motion.div
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {equipmentCategories.map(({ key, Icon, data }) => (
+              <div
                 key={key}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{
-                  duration: 0.6,
-                  delay: index * 0.1,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="group relative"
+                className="h-full p-6 rounded-xl border border-slate-200 bg-white shadow-card-subtle"
               >
-                <div className="h-full p-8 rounded-3xl border border-slate-200/50 bg-white hover:border-primary-300 transition-all duration-500 relative overflow-hidden group-hover:scale-[1.02] group-hover:shadow-2xl shadow-lg">
-                  <div className="mb-6 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-linear-to-br from-primary-500 to-primary-700 text-white shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-all duration-500">
-                    <Icon className="h-8 w-8" />
-                  </div>
-
-                  <h3 className="text-xl font-bold mb-4 tracking-tight text-slate-900">
-                    {data.title}
-                  </h3>
-
-                  <ul className="space-y-2.5">
-                    {data.items.map((item, i) => (
-                      <li key={i} className="flex items-start gap-3">
-                        <div className="w-1.5 h-1.5 rounded-full bg-primary-500 shrink-0 mt-2" />
-                        <span className="text-sm text-slate-600 leading-relaxed">
-                          {item}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
+                <div className="mb-5 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-primary-50 border border-primary-100 text-primary-700">
+                  <Icon className="h-5 w-5" />
                 </div>
-              </motion.div>
+
+                <h3 className="text-xl font-bold mb-4 tracking-tight text-slate-900">
+                  {data.title}
+                </h3>
+
+                <ul className="space-y-2.5">
+                  {data.items.map((item, i) => (
+                    <li key={i} className="flex items-start gap-3">
+                      <div className="w-1.5 h-1.5 rounded-full bg-primary-600 shrink-0 mt-2" />
+                      <span className="text-sm text-slate-600 leading-relaxed">
+                        {item}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
         </div>
@@ -421,13 +342,7 @@ export function AboutPageClient({ dict }: AboutPageClientProps) {
         <div className="absolute inset-0 bg-grid-slate-thin opacity-50 pointer-events-none" />
 
         <div className="container relative mx-auto px-4 md:px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="max-w-3xl mb-16 text-flush-left"
-          >
+          <div className="max-w-3xl mb-14 text-flush-left">
             <span className="text-xs font-semibold text-primary-600 tracking-wider uppercase mb-3 inline-block">
               {dict.teamGallery.badge}
             </span>
@@ -437,30 +352,22 @@ export function AboutPageClient({ dict }: AboutPageClientProps) {
             <p className="text-lg md:text-xl text-slate-600 max-w-2xl">
               {dict.teamGallery.subtitle}
             </p>
-          </motion.div>
+          </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {dict.teamGallery.images.map((img, idx) => (
-              <motion.div
+              <div
                 key={idx}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{
-                  duration: 0.6,
-                  delay: idx * 0.1,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="group relative rounded-3xl overflow-hidden aspect-4/3 shadow-lg border border-slate-200/50"
+                className="relative rounded-xl overflow-hidden aspect-4/3 shadow-card-subtle border border-slate-200 bg-slate-100"
               >
                 <Image
                   src={img.src}
                   alt={img.title}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="object-cover"
                 />
-                <div className="absolute inset-0 bg-linear-to-t from-slate-900/70 via-slate-900/20 to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t from-slate-900/75 via-slate-900/20 to-transparent" />
 
                 <div className="absolute inset-0 p-6 flex flex-col justify-end text-left">
                   <span className="text-[11px] font-semibold text-primary-300 tracking-wider uppercase mb-1">
@@ -469,11 +376,11 @@ export function AboutPageClient({ dict }: AboutPageClientProps) {
                   <h3 className="text-lg font-bold text-white tracking-tight mb-1">
                     {img.title}
                   </h3>
-                  <p className="text-xs text-slate-300 leading-relaxed opacity-90">
+                  <p className="text-xs text-slate-200 leading-relaxed">
                     {img.description}
                   </p>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

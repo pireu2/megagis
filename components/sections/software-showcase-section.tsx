@@ -55,13 +55,7 @@ export function SoftwareShowcaseSection({
 
       <div className="container relative mx-auto px-4 md:px-6">
         {/* Header - Flush Left Swiss Style */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="max-w-3xl mb-12 md:mb-16 text-flush-left"
-        >
+        <div className="max-w-3xl mb-12 md:mb-16 text-flush-left">
           <span className="text-xs font-semibold text-primary-600 tracking-wider uppercase mb-3 inline-block">
             {dict.badge ?? "Tehnologie & GIS"}
           </span>
@@ -71,7 +65,7 @@ export function SoftwareShowcaseSection({
           <p className="text-lg md:text-xl text-slate-600 max-w-2xl">
             {dict.subtitle}
           </p>
-        </motion.div>
+        </div>
 
         {/* Tab Selection Navigation */}
         <div className="flex flex-wrap gap-2 md:gap-3 mb-8 md:mb-12">
@@ -86,10 +80,10 @@ export function SoftwareShowcaseSection({
                   setActiveTab(tabKey);
                   setIsPlayingVideo(false);
                 }}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-lg font-medium text-sm transition-all duration-200 ${
+                className={`flex items-center gap-2 px-4 py-2.5 rounded-lg font-medium text-sm transition-colors duration-150 cursor-pointer ${
                   isActive
-                    ? "bg-primary-600 text-white shadow-lg shadow-primary-600/20"
-                    : "bg-slate-50 text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-slate-200"
+                    ? "bg-primary-600 text-white shadow-sm"
+                    : "bg-slate-50 text-slate-700 hover:text-slate-900 hover:bg-slate-100 border border-slate-200"
                 }`}
               >
                 <Icon className="h-4 w-4" />
@@ -103,10 +97,10 @@ export function SoftwareShowcaseSection({
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -15 }}
-            transition={{ duration: 0.4 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: [0.32, 0.72, 0, 1] }}
             className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
           >
             {/* Left Column: App Description & Features */}
@@ -135,18 +129,18 @@ export function SoftwareShowcaseSection({
 
             {/* Right Column: Media Preview Card (Image / Video) */}
             <div className="lg:col-span-7">
-              <div className="relative rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-xl group">
-                {/* Browser-like window titlebar */}
-                <div className="flex items-center justify-between px-4 py-3 bg-slate-100 border-b border-slate-200">
+              <div className="relative rounded-xl overflow-hidden border border-slate-200 bg-white shadow-card-subtle">
+                {/* Instrument titlebar */}
+                <div className="flex items-center justify-between px-4 py-2.5 bg-slate-50 border-b border-slate-200">
                   <div className="flex items-center gap-2">
-                    <div className="h-3 w-3 rounded-full bg-red-400" />
-                    <div className="h-3 w-3 rounded-full bg-yellow-400" />
-                    <div className="h-3 w-3 rounded-full bg-green-400" />
+                    <span className="h-2 w-2 rounded-full bg-primary-600" />
+                    <span className="text-xs font-medium text-slate-700 truncate max-w-[220px] sm:max-w-[340px] md:max-w-md">
+                      {current.label}
+                    </span>
                   </div>
-                  <span className="text-[10px] sm:text-xs font-semibold text-slate-500 font-mono tracking-wider uppercase truncate max-w-[170px] sm:max-w-[280px] md:max-w-md text-center">
-                    {current.label}
+                  <span className="text-[11px] font-medium text-slate-500 hidden sm:inline">
+                    {current.badge}
                   </span>
-                  <div className="h-3 w-3" />
                 </div>
 
                 {/* Media Content Container */}
@@ -166,16 +160,16 @@ export function SoftwareShowcaseSection({
                         fill
                         sizes="(max-width: 1024px) 100vw, 58vw"
                         quality={75}
-                        className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                        className="object-cover"
                       />
                       {current.videoPath && (
                         <div className="absolute inset-0 bg-slate-900/20 flex items-center justify-center">
                           <button
                             onClick={() => setIsPlayingVideo(true)}
-                            className="h-16 w-16 rounded-full bg-primary-600/90 text-white flex items-center justify-center shadow-xl hover:bg-primary-500 hover:scale-110 transition-all duration-300"
+                            className="h-14 w-14 rounded-full bg-primary-600 text-white flex items-center justify-center shadow-md hover:bg-primary-700 transition-colors duration-150 cursor-pointer"
                             aria-label="Play video demo"
                           >
-                            <Play className="h-7 w-7 fill-current ml-1" />
+                            <Play className="h-6 w-6 fill-current ml-0.5" />
                           </button>
                         </div>
                       )}

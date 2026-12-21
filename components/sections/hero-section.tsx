@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { ArrowRight, ShieldCheck } from "lucide-react";
-import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { LocaleLink } from "@/components/locale-link";
 import type { Locale, HeroDict } from "@/lib/i18n";
@@ -77,12 +76,7 @@ export function HeroSection({ lang, dict, bgVideoSrc }: HeroSectionProps) {
           </p>
 
           {/* CTA Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
-            className="flex flex-row flex-wrap items-center gap-3 md:gap-4"
-          >
+          <div className="flex flex-row flex-wrap items-center gap-3 md:gap-4">
             <LocaleLink href="/contact" lang={lang}>
               <Button
                 variant="accent"
@@ -90,7 +84,7 @@ export function HeroSection({ lang, dict, bgVideoSrc }: HeroSectionProps) {
                 className="group text-sm md:text-base md:px-7 md:py-6"
               >
                 {dict.primaryCta}
-                <ArrowRight className="h-4 w-4 md:h-5 md:w-5 transition-transform group-hover:translate-x-1" />
+                <ArrowRight className="h-4 w-4 md:h-5 md:w-5 transition-transform duration-150 group-hover:translate-x-1" />
               </Button>
             </LocaleLink>
 
@@ -98,25 +92,20 @@ export function HeroSection({ lang, dict, bgVideoSrc }: HeroSectionProps) {
               <Button
                 variant="outline"
                 size="default"
-                className="text-sm md:text-base md:px-7 md:py-6 border-slate-200 bg-white/60 text-slate-700 hover:bg-slate-100 hover:border-slate-300 hover:text-slate-900"
+                className="group text-sm md:text-base md:px-7 md:py-6 border-slate-200 bg-white/80 text-slate-700 hover:bg-slate-100 hover:border-slate-300 hover:text-slate-900"
               >
                 {dict.secondaryCta}
-                <ArrowRight className="h-4 w-4 md:h-5 md:w-5 transition-transform group-hover:translate-x-1" />
+                <ArrowRight className="h-4 w-4 md:h-5 md:w-5 transition-transform duration-150 group-hover:translate-x-1" />
               </Button>
             </LocaleLink>
-          </motion.div>
+          </div>
         </div>
 
         {/* Key Authority Indicators / Trust Bar */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.6, ease: "easeOut" }}
-          className="mt-8 md:mt-12"
-        >
+        <div className="mt-8 md:mt-12">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
             <div className="flex flex-col">
-              <span className="text-2xl md:text-4xl font-bold text-slate-900 tracking-tight">
+              <span className="text-2xl md:text-4xl font-bold text-slate-900 tracking-tight tabular-nums">
                 {dict.trustCards?.ancpi.value ?? "Clasa I"}
               </span>
               <span className="text-xs md:text-sm font-medium text-slate-500 mt-1">
@@ -125,7 +114,7 @@ export function HeroSection({ lang, dict, bgVideoSrc }: HeroSectionProps) {
             </div>
 
             <div className="flex flex-col">
-              <span className="text-2xl md:text-4xl font-bold text-slate-900 tracking-tight">
+              <span className="text-2xl md:text-4xl font-bold text-slate-900 tracking-tight tabular-nums">
                 {dict.trustCards?.projects.value ?? "50+"}
               </span>
               <span className="text-xs md:text-sm font-medium text-slate-500 mt-1">
@@ -134,7 +123,7 @@ export function HeroSection({ lang, dict, bgVideoSrc }: HeroSectionProps) {
             </div>
 
             <div className="flex flex-col">
-              <span className="text-2xl md:text-4xl font-bold text-primary-600 tracking-tight">
+              <span className="text-2xl md:text-4xl font-bold text-primary-600 tracking-tight tabular-nums">
                 {dict.trustCards?.anre.value ?? "ANRE"}
               </span>
               <span className="text-xs md:text-sm font-medium text-slate-500 mt-1">
@@ -143,7 +132,7 @@ export function HeroSection({ lang, dict, bgVideoSrc }: HeroSectionProps) {
             </div>
 
             <div className="flex flex-col">
-              <span className="text-2xl md:text-4xl font-bold text-slate-900 tracking-tight">
+              <span className="text-2xl md:text-4xl font-bold text-slate-900 tracking-tight tabular-nums">
                 {dict.trustCards?.pnccf?.value ?? dict.trustCards?.precision?.value ?? "100.000+"}
               </span>
               <span className="text-xs md:text-sm font-medium text-slate-500 mt-1">
@@ -151,7 +140,7 @@ export function HeroSection({ lang, dict, bgVideoSrc }: HeroSectionProps) {
               </span>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

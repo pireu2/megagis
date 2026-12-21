@@ -56,12 +56,7 @@ export function FaqClient({ lang, dict }: FaqClientProps) {
 
         <div className="container relative mx-auto px-4 md:px-6 max-w-5xl">
           {/* Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="mb-10 md:mb-14 text-left"
-          >
+          <div className="mb-10 md:mb-14 text-left">
             <span className="text-xs font-semibold text-primary-600 tracking-wider uppercase mb-3 inline-block">
               {dict.badge}
             </span>
@@ -71,25 +66,21 @@ export function FaqClient({ lang, dict }: FaqClientProps) {
             <p className="text-lg md:text-xl text-slate-600 max-w-2xl">
               {dict.subtitle}
             </p>
-          </motion.div>
+          </div>
 
           {/* Q&A Accordion Sections */}
           <div className="space-y-10 mb-16">
-            {filteredCategories.map((category, catIdx) => {
+            {filteredCategories.map((category) => {
               const IconComp = CATEGORY_ICONS[category.iconName] || HelpCircle;
 
               return (
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: catIdx * 0.05 }}
+                <div
                   key={category.id}
                   className="space-y-3"
                 >
                   {/* Category Header */}
-                  <div className="flex items-center gap-3 mb-6 pb-4 border-b-2 border-slate-100">
-                    <div className="h-10 w-10 rounded-2xl bg-linear-to-br from-primary-500 to-primary-700 text-white flex items-center justify-center shrink-0 shadow-sm">
+                  <div className="flex items-center gap-3 mb-6 pb-4 border-b border-slate-200">
+                    <div className="h-10 w-10 rounded-lg bg-primary-50 border border-primary-100 text-primary-700 flex items-center justify-center shrink-0">
                       <IconComp className="h-5 w-5" />
                     </div>
                     <h2 className="text-xl font-bold text-slate-900">
@@ -155,7 +146,7 @@ export function FaqClient({ lang, dict }: FaqClientProps) {
                       </div>
                     );
                   })}
-                </motion.div>
+                </div>
               );
             })}
           </div>
@@ -163,13 +154,7 @@ export function FaqClient({ lang, dict }: FaqClientProps) {
           <SectionSeparator />
 
           {/* Contact CTA */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="p-8 md:p-12 rounded-3xl border border-slate-200/50 bg-white shadow-lg relative overflow-hidden"
-          >
+          <div className="mt-12 p-6 md:p-10 rounded-xl border border-slate-200 bg-white shadow-card-subtle relative overflow-hidden">
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-8 space-y-4">
                 <span className="text-xs font-semibold text-primary-600 tracking-wider uppercase mb-3 inline-block">
@@ -216,7 +201,7 @@ export function FaqClient({ lang, dict }: FaqClientProps) {
               <div className="lg:col-span-4 flex lg:justify-end">
                 <LocaleLink href="/contact" lang={lang}>
                   <button
-                    className="bg-primary-600 text-white hover:bg-primary-700 rounded-xl px-6 py-3 font-semibold transition-colors w-full sm:w-auto flex items-center justify-center gap-2"
+                    className="bg-primary-600 text-white hover:bg-primary-700 rounded-lg px-6 py-3 font-semibold transition-colors duration-150 w-full sm:w-auto flex items-center justify-center gap-2 cursor-pointer"
                     data-testid="faq-contact-cta-btn"
                   >
                     <span>{dict.contactCta.buttonText}</span>
@@ -225,7 +210,7 @@ export function FaqClient({ lang, dict }: FaqClientProps) {
                 </LocaleLink>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </div>
