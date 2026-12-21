@@ -93,9 +93,6 @@ export function ServicesOverviewSection({
       <div className="container relative mx-auto px-4 md:px-6">
         {/* Section Header - Flush Left */}
         <div className="max-w-3xl mb-14 text-flush-left">
-          <span className="text-xs font-semibold text-primary-600 tracking-wider uppercase mb-3 inline-block">
-            {dict.badge ?? "Servicii"}
-          </span>
           <h2 className="heading-dominant text-slate-900 mb-6">{dict.title}</h2>
           <p className="text-lg md:text-xl text-slate-600 max-w-2xl">
             {dict.subtitle}
@@ -174,7 +171,7 @@ export function ServicesOverviewSection({
                         {service.description}
                       </p>
 
-                      <div className="mt-auto text-xs tracking-wider uppercase font-semibold flex items-center gap-2 text-slate-600 group-hover:text-primary-600 transition-colors duration-150">
+                      <div className="mt-auto text-sm font-semibold flex items-center gap-2 text-slate-600 group-hover:text-primary-600 transition-colors duration-150">
                         {dict.viewDetails ?? "Vezi Detalii"}
                         <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" />
                       </div>

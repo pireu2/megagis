@@ -85,7 +85,7 @@ export default async function PrivacyPage({
         <div className="container relative mx-auto px-4 md:px-6 max-w-4xl">
           <div className="mb-12 md:mb-16 text-flush-left">
             <h1 className="heading-dominant text-slate-900 mb-4">{legalDict.title}</h1>
-            <p className="text-slate-500 font-mono text-sm tracking-tight">{legalDict.lastUpdated}</p>
+            <p className="text-slate-500 text-sm">{legalDict.lastUpdated}</p>
           </div>
 
           <div className="space-y-10 md:space-y-12">

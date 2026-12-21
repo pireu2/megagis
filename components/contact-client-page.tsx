@@ -138,10 +138,6 @@ export function ContactClientPage({
         <div className="container mx-auto px-4 md:px-6 max-w-7xl">
           {/* Header Section */}
           <div className="max-w-3xl mb-12">
-            <div className="text-xs font-semibold text-primary-600 tracking-wider uppercase mb-3 inline-block">
-              {dict.badge}
-            </div>
-
             <h1 className="heading-dominant text-slate-900 mb-6">
               {dict.title}
             </h1>

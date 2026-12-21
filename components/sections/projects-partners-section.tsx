@@ -40,9 +40,6 @@ export function ProjectsPartnersSection({
       <div className="container relative mx-auto px-4 md:px-6">
         {/* Header - Flush Left Swiss Style */}
         <div className="max-w-3xl mb-12 md:mb-16 text-flush-left">
-          <span className="text-xs font-semibold text-primary-600 tracking-wider uppercase mb-3 inline-block">
-            {dict.badge ?? "Portofoliu"}
-          </span>
           <h2 className="heading-dominant text-slate-900 mb-6">
             {dict.title}
           </h2>

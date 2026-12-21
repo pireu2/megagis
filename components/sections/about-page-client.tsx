@@ -6,7 +6,6 @@ import {
   ShieldCheck,
   Phone,
   Mail,
-  Building2,
   FileText,
   Cpu,
   Compass,
@@ -58,10 +57,6 @@ export function AboutPageClient({ dict }: AboutPageClientProps) {
 
         <div className="container relative mx-auto px-4 md:px-6">
           <div className="max-w-4xl text-flush-left">
-            <span className="text-xs font-semibold text-primary-600 tracking-wider uppercase mb-3 inline-block">
-              {dict.hero.badge}
-            </span>
-
             <h1 className="heading-dominant text-slate-900 mb-6">
               {dict.hero.title}
             </h1>
@@ -104,13 +99,6 @@ export function AboutPageClient({ dict }: AboutPageClientProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-start">
             {/* Left: narrative */}
             <div className="lg:col-span-7 space-y-5">
-              <div className="flex items-center gap-2">
-                <Building2 className="w-4 h-4 text-primary-600" />
-                <span className="text-xs font-semibold text-primary-600 uppercase tracking-wider">
-                  {dict.profile.badge}
-                </span>
-              </div>
-
               <h2 className="heading-dominant text-slate-900">
                 {dict.profile.title}
               </h2>
@@ -244,9 +232,6 @@ export function AboutPageClient({ dict }: AboutPageClientProps) {
 
         <div className="container relative mx-auto px-4 md:px-6">
           <div className="max-w-3xl mb-14 text-flush-left">
-            <span className="text-xs font-semibold text-primary-600 tracking-wider uppercase mb-3 inline-block">
-              {dict.certifications.badge}
-            </span>
             <h2 className="heading-dominant text-slate-900 mb-6">
               {dict.certifications.title}
             </h2>
@@ -265,7 +250,7 @@ export function AboutPageClient({ dict }: AboutPageClientProps) {
                   <Award className="h-5 w-5" />
                 </div>
 
-                <span className="text-xs font-mono bg-primary-50 text-primary-700 px-2 py-0.5 rounded-md mb-3 inline-block w-fit tabular-nums">
+                <span className="text-xs font-medium bg-primary-50 text-primary-700 px-2 py-0.5 rounded-md mb-3 inline-block w-fit tabular-nums">
                   {item.code}
                 </span>
 
@@ -294,9 +279,6 @@ export function AboutPageClient({ dict }: AboutPageClientProps) {
 
         <div className="container relative mx-auto px-4 md:px-6">
           <div className="max-w-3xl mb-14 text-flush-left">
-            <span className="text-xs font-semibold text-primary-600 tracking-wider uppercase mb-3 inline-block">
-              {dict.equipment.badge}
-            </span>
             <h2 className="heading-dominant text-slate-900 mb-6">
               {dict.equipment.title}
             </h2>
@@ -343,9 +325,6 @@ export function AboutPageClient({ dict }: AboutPageClientProps) {
 
         <div className="container relative mx-auto px-4 md:px-6">
           <div className="max-w-3xl mb-14 text-flush-left">
-            <span className="text-xs font-semibold text-primary-600 tracking-wider uppercase mb-3 inline-block">
-              {dict.teamGallery.badge}
-            </span>
             <h2 className="heading-dominant text-slate-900 mb-6">
               {dict.teamGallery.title}
             </h2>

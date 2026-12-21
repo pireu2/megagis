@@ -132,9 +132,6 @@ export function ProjectsPageClient({ dict }: ProjectsPageClientProps) {
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="max-w-3xl mb-10 text-flush-left"
         >
-          <span className="text-xs font-semibold text-primary-600 tracking-wider uppercase mb-3 inline-block">
-            {dict.hero.badge}
-          </span>
           <h1 className="heading-dominant text-slate-900 mb-4">
             {dict.hero.title}
           </h1>

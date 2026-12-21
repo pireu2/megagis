@@ -18,9 +18,6 @@ export function HardwareEquipmentSection({
       <div className="container relative mx-auto px-4 md:px-6">
         {/* Section Header - Flush Left Swiss Style */}
         <div className="max-w-3xl mb-12 md:mb-16 text-left">
-          <span className="text-xs font-semibold text-primary-600 tracking-wider uppercase mb-3 inline-block">
-            {dict.badge ?? "Dotare Tehnică"}
-          </span>
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4 text-slate-900">
             {dict.title}
           </h2>
@@ -54,7 +51,7 @@ export function HardwareEquipmentSection({
                 <h3 className="text-xl font-bold text-slate-900 mb-2 tracking-tight">
                   {item.title}
                 </h3>
-                <div className="text-xs font-mono text-slate-500 mb-3 tabular-nums">
+                <div className="text-xs font-medium text-slate-500 mb-3 tabular-nums">
                   {item.specs}
                 </div>
                 <p className="text-sm text-slate-600 leading-relaxed mt-auto">

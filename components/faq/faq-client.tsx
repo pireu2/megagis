@@ -57,9 +57,6 @@ export function FaqClient({ lang, dict }: FaqClientProps) {
         <div className="container relative mx-auto px-4 md:px-6 max-w-5xl">
           {/* Header */}
           <div className="mb-10 md:mb-14 text-left">
-            <span className="text-xs font-semibold text-primary-600 tracking-wider uppercase mb-3 inline-block">
-              {dict.badge}
-            </span>
             <h1 className="heading-dominant text-slate-900 mb-6">
               {dict.title}
             </h1>
@@ -157,10 +154,6 @@ export function FaqClient({ lang, dict }: FaqClientProps) {
           <div className="mt-12 p-6 md:p-10 rounded-xl border border-slate-200 bg-white shadow-card-subtle relative overflow-hidden">
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-8 space-y-4">
-                <span className="text-xs font-semibold text-primary-600 tracking-wider uppercase mb-3 inline-block">
-                  {dict.contactCta.badge}
-                </span>
-
                 <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-4">
                   {dict.contactCta.title}
                 </h2>
@@ -177,7 +170,7 @@ export function FaqClient({ lang, dict }: FaqClientProps) {
                     <Phone className="h-4 w-4 text-primary-600" />
                     <span>
                       {dict.contactCta.phoneLabel}:{" "}
-                      <strong className="font-mono">
+                      <strong className="font-semibold tabular-nums">
                         {dict.contactCta.phoneValue}
                       </strong>
                     </span>
@@ -190,7 +183,7 @@ export function FaqClient({ lang, dict }: FaqClientProps) {
                     <Mail className="h-4 w-4 text-primary-600" />
                     <span>
                       {dict.contactCta.emailLabel}:{" "}
-                      <strong className="font-mono">
+                      <strong className="font-semibold">
                         {dict.contactCta.emailValue}
                       </strong>
                     </span>

@@ -169,12 +169,7 @@ export function ServiceDetailView({
       <section className="py-16 md:py-24 bg-white relative">
         <div className="container mx-auto px-4 md:px-6">
           <div className="max-w-3xl text-flush-left mb-12">
-            <span className="text-xs font-semibold text-primary-600 uppercase tracking-wider">
-              {lang === "ro"
-                ? "Capabilități Inginerești"
-                : "Engineering Capabilities"}
-            </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight mt-2">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
               {item.subtitle}
             </h2>
           </div>
@@ -232,10 +227,7 @@ export function ServiceDetailView({
                 <div className="w-10 h-10 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center mb-6">
                   <IconComponent className="w-5 h-5 text-primary-400" />
                 </div>
-                <span className="text-xs font-semibold text-primary-400 uppercase tracking-wider">
-                  {lang === "ro" ? "Garanția Calității" : "Quality Guarantee"}
-                </span>
-                <h3 className="text-2xl font-bold text-white tracking-tight mt-2 mb-4">
+                <h3 className="text-2xl font-bold text-white tracking-tight mb-4">
                   ANCPI Clasa I & Standarde ISO
                 </h3>
                 <p className="text-sm text-slate-300 leading-relaxed mb-6">
@@ -359,12 +351,7 @@ export function ServiceDetailView({
           <section id="flux" className="py-16 md:py-24 bg-white">
             <div className="container mx-auto px-4 md:px-6">
               <div className="max-w-3xl text-flush-left mb-12">
-                <span className="text-xs font-semibold text-primary-600 uppercase tracking-wider">
-                  {lang === "ro"
-                    ? "Etape de Execuție"
-                    : "Execution Methodology"}
-                </span>
-                <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight mt-2">
+                <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
                   {item.workflowHeading ||
                     (lang === "ro"
                       ? "Flux Tehnologic Ingineresc"
@@ -379,7 +366,7 @@ export function ServiceDetailView({
                     className="rounded-xl border border-slate-200 bg-slate-50 p-6 flex flex-col justify-between"
                   >
                     <div>
-                      <div className="w-9 h-9 rounded-lg bg-primary-600 text-white font-mono text-sm font-bold flex items-center justify-center mb-4 tabular-nums">
+                      <div className="w-9 h-9 rounded-lg bg-primary-600 text-white text-sm font-semibold flex items-center justify-center mb-4 tabular-nums">
                         {wf.step}
                       </div>
                       <h3 className="text-base font-bold text-slate-900 mb-2">
@@ -404,10 +391,7 @@ export function ServiceDetailView({
           <section className="py-16 md:py-24 bg-slate-50">
             <div className="container mx-auto px-4 md:px-6">
               <div className="max-w-3xl text-flush-left mb-12">
-                <span className="text-xs font-semibold text-primary-600 uppercase tracking-wider">
-                  {lang === "ro" ? "Grup Țintă" : "Target Audience"}
-                </span>
-                <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight mt-2">
+                <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
                   {item.useCasesHeading ||
                     (lang === "ro"
                       ? "Beneficiari & Domenii de Aplicare"
@@ -519,10 +503,7 @@ export function ServiceDetailView({
       <section className="py-16 md:py-24 bg-slate-50">
         <div className="container mx-auto px-4 md:px-6">
           <div className="max-w-3xl text-flush-left mb-12">
-            <span className="text-xs font-semibold text-primary-600 uppercase tracking-wider">
-              {lang === "ro" ? "Portofoliu Integrat" : "Integrated Portfolio"}
-            </span>
-            <h2 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight mt-2">
+            <h2 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">
               {lang === "ro"
                 ? "Explorează și celelalte servicii Megagis"
                 : "Explore Other Megagis Services"}

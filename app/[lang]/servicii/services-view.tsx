@@ -103,10 +103,6 @@ export function ServicesView({
 
         <div className="container relative mx-auto px-4 md:px-6">
           <div className="max-w-4xl text-flush-left mb-14">
-            <div className="text-xs font-semibold text-primary-600 tracking-wider uppercase mb-3 inline-block">
-              {dict.hero.badge}
-            </div>
-
             <h1 className="heading-dominant text-slate-900 mb-6 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.08]">
               {dict.hero.title}
             </h1>
@@ -186,10 +182,7 @@ export function ServicesView({
               >
                 <div className="container mx-auto px-4 md:px-6">
                   <div className="rounded-xl border border-slate-200 bg-white shadow-card-subtle p-6 md:p-10">
-                    <div className="text-xs font-semibold text-primary-600 tracking-wider uppercase">
-                      {item.badge}
-                    </div>
-                    <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight mt-2 mb-4">
+                    <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight mb-4">
                       {item.title}
                     </h2>
                     <p className="text-lg text-slate-600 mb-8">
