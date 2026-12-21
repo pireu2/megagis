@@ -25,6 +25,25 @@ export function ProjectsPageClient({ dict }: ProjectsPageClientProps) {
   const [activeModalProject, setActiveModalProject] =
     useState<ProjectsPageItem | null>(null);
 
+  useEffect(() => {
+    if (!activeModalProject) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setActiveModalProject(null);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [activeModalProject]);
+
   const isEnglish = dict.filter.all.includes("All");
 
   interface PartnerItem {
@@ -346,6 +365,9 @@ export function ProjectsPageClient({ dict }: ProjectsPageClientProps) {
 
             {/* Modal Window */}
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="project-modal-title"
               initial={{ opacity: 0, scale: 0.97, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: 10 }}
@@ -355,7 +377,8 @@ export function ProjectsPageClient({ dict }: ProjectsPageClientProps) {
               {/* Close Button */}
               <button
                 onClick={() => setActiveModalProject(null)}
-                className="absolute top-5 right-5 p-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 transition-colors"
+                aria-label={dict.modal.closeBtn}
+                className="absolute top-5 right-5 p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors duration-150 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -365,7 +388,10 @@ export function ProjectsPageClient({ dict }: ProjectsPageClientProps) {
                   <span className="text-xs font-semibold text-primary-600 uppercase tracking-wider inline-block mb-2">
                     {activeModalProject.categoryLabel}
                   </span>
-                  <h2 className="text-xl md:text-2xl font-bold text-slate-900 leading-snug">
+                  <h2
+                    id="project-modal-title"
+                    className="text-xl md:text-2xl font-bold text-slate-900 leading-snug"
+                  >
                     {activeModalProject.title}
                   </h2>
                 </div>
@@ -440,7 +466,7 @@ export function ProjectsPageClient({ dict }: ProjectsPageClientProps) {
               <div className="pt-4 border-t border-slate-100 flex justify-end">
                 <button
                   onClick={() => setActiveModalProject(null)}
-                  className="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-lg transition-colors"
+                  className="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-lg transition-colors duration-150 cursor-pointer"
                 >
                   {dict.modal.closeBtn}
                 </button>

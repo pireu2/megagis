@@ -95,6 +95,31 @@ export function ServicesView({
     return () => window.removeEventListener("hashchange", handleHash);
   }, []);
 
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const matchedKey = categoriesKeys.find(
+              (k) => dict.categories[k].id === entry.target.id
+            );
+            if (matchedKey) {
+              setActiveTab(matchedKey);
+            }
+          }
+        }
+      },
+      { rootMargin: "-25% 0px -55% 0px" }
+    );
+
+    for (const key of categoriesKeys) {
+      const el = document.getElementById(dict.categories[key].id);
+      if (el) observer.observe(el);
+    }
+
+    return () => observer.disconnect();
+  }, [dict.categories]);
+
   return (
     <div className="flex min-h-screen flex-col bg-white selection:bg-primary-200 selection:text-primary-900">
       {/* 1. HERO SECTION */}

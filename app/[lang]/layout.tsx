@@ -4,6 +4,7 @@ import { GeistMono } from "geist/font/mono";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { JsonLd } from "@/components/json-ld";
+import { MotionProvider } from "@/components/motion-provider";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { i18n, getDictionary, type Locale } from "@/lib/i18n";
@@ -110,13 +111,15 @@ export default async function LocaleLayout({
       <body
         className={`${GeistSans.variable} ${GeistMono.variable} antialiased min-h-screen flex flex-col`}
       >
-        <Header
-          lang={locale}
-          dict={{ navigation: dict.navigation, common: dict.common }}
-          phone={dict.footer.contactInfo.phone}
-        />
-        <main className="flex-1">{children}</main>
-        <Footer lang={locale} dict={dict.footer} />
+        <MotionProvider>
+          <Header
+            lang={locale}
+            dict={{ navigation: dict.navigation, common: dict.common }}
+            phone={dict.footer.contactInfo.phone}
+          />
+          <main className="flex-1">{children}</main>
+          <Footer lang={locale} dict={dict.footer} />
+        </MotionProvider>
         <Analytics />
         <SpeedInsights />
       </body>

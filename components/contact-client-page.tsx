@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Image from "next/image";
+import { useSearchParams } from "next/navigation";
 import { track } from "@vercel/analytics";
 import {
   MapPin,
@@ -25,6 +26,40 @@ interface FormState {
   phone: string;
   service: string;
   message: string;
+  website: string;
+}
+
+const SERVICE_SLUG_TO_OPTION: Record<string, string> = {
+  "cadastru-sistematic": "cadastru",
+  cadastru: "cadastru",
+  "topografie-geodezie": "topografie",
+  topografie: "topografie",
+  "gis-cartografie": "gis",
+  gis: "gis",
+  "registrul-spatiilor-verzi": "rsv",
+  rsv: "rsv",
+  urbanism: "rsv",
+  "consultanta-tehnica": "consultanta",
+  consultanta: "consultanta",
+};
+
+function ServiceParamSync({
+  onSelect,
+}: {
+  onSelect: (serviceValue: string) => void;
+}) {
+  const searchParams = useSearchParams();
+  const rawService = searchParams.get("service");
+
+  useEffect(() => {
+    if (!rawService) return;
+    const mapped = SERVICE_SLUG_TO_OPTION[rawService.toLowerCase()];
+    if (mapped) {
+      onSelect(mapped);
+    }
+  }, [rawService, onSelect]);
+
+  return null;
 }
 
 interface FormErrors {
@@ -46,6 +81,7 @@ export function ContactClientPage({
     phone: "",
     service: "",
     message: "",
+    website: "",
   });
 
   const [errors, setErrors] = useState<FormErrors>({});
@@ -126,9 +162,14 @@ export function ContactClientPage({
       phone: "",
       service: "",
       message: "",
+      website: "",
     });
     setErrors({});
     setIsSubmitted(false);
+  };
+
+  const handleServicePrefill = (serviceValue: string) => {
+    setFormData((prev) => (prev.service ? prev : { ...prev, service: serviceValue }));
   };
 
   return (
@@ -218,6 +259,9 @@ export function ContactClientPage({
 
             {/* RIGHT COLUMN: Form */}
             <div className="h-full p-6 md:p-8 rounded-xl border border-slate-200 bg-white relative overflow-hidden shadow-card-subtle">
+              <Suspense fallback={null}>
+                <ServiceParamSync onSelect={handleServicePrefill} />
+              </Suspense>
               <div className="mb-6">
                 <h2 className="text-xl font-bold text-slate-900 mb-2">
                   {dict.form.title}
@@ -258,16 +302,27 @@ export function ContactClientPage({
                   onSubmit={handleSubmit}
                   className="space-y-4"
                 >
+                  <input
+                    type="text"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    value={formData.website}
+                    onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                    className="sr-only"
+                  />
                   <div>
                     <label htmlFor="fullName" className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">{dict.form.fullNameLabel} *</label>
                     <input
                       id="fullName"
                       type="text"
+                      autoComplete="name"
                       data-testid="contact-name-input"
                       value={formData.fullName}
                       onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                       placeholder={dict.form.fullNamePlaceholder}
-                      className={`w-full px-4 py-3 border border-slate-200 rounded-lg text-slate-900 text-sm placeholder:text-slate-400 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-200 transition-colors duration-150 bg-white ${errors.fullName ? "border-red-500 focus:border-red-500 focus:ring-red-200" : ""}`}
+                      className={`w-full px-4 py-3 border border-slate-200 rounded-lg text-slate-900 text-base md:text-sm placeholder:text-slate-400 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-200 transition-colors duration-150 bg-white ${errors.fullName ? "border-red-500 focus:border-red-500 focus:ring-red-200" : ""}`}
                     />
                     {errors.fullName && <p className="text-red-500 text-xs mt-1">{errors.fullName}</p>}
                   </div>
@@ -277,11 +332,12 @@ export function ContactClientPage({
                     <input
                       id="organization"
                       type="text"
+                      autoComplete="organization"
                       data-testid="contact-org-input"
                       value={formData.organization}
                       onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
                       placeholder={dict.form.orgPlaceholder}
-                      className="w-full px-4 py-3 border border-slate-200 rounded-lg text-slate-900 text-sm placeholder:text-slate-400 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-200 transition-colors duration-150 bg-white"
+                      className="w-full px-4 py-3 border border-slate-200 rounded-lg text-slate-900 text-base md:text-sm placeholder:text-slate-400 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-200 transition-colors duration-150 bg-white"
                     />
                   </div>
 
@@ -291,11 +347,12 @@ export function ContactClientPage({
                       <input
                         id="email"
                         type="email"
+                        autoComplete="email"
                         data-testid="contact-email-input"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder={dict.form.emailPlaceholder}
-                        className={`w-full px-4 py-3 border border-slate-200 rounded-lg text-slate-900 text-sm placeholder:text-slate-400 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-200 transition-colors duration-150 bg-white ${errors.email ? "border-red-500 focus:border-red-500 focus:ring-red-200" : ""}`}
+                        className={`w-full px-4 py-3 border border-slate-200 rounded-lg text-slate-900 text-base md:text-sm placeholder:text-slate-400 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-200 transition-colors duration-150 bg-white ${errors.email ? "border-red-500 focus:border-red-500 focus:ring-red-200" : ""}`}
                       />
                       {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
                     </div>
@@ -305,11 +362,12 @@ export function ContactClientPage({
                       <input
                         id="phone"
                         type="tel"
+                        autoComplete="tel"
                         data-testid="contact-phone-input"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         placeholder={dict.form.phonePlaceholder}
-                        className={`w-full px-4 py-3 border border-slate-200 rounded-lg text-slate-900 text-sm placeholder:text-slate-400 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-200 transition-colors duration-150 bg-white ${errors.phone ? "border-red-500 focus:border-red-500 focus:ring-red-200" : ""}`}
+                        className={`w-full px-4 py-3 border border-slate-200 rounded-lg text-slate-900 text-base md:text-sm placeholder:text-slate-400 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-200 transition-colors duration-150 bg-white ${errors.phone ? "border-red-500 focus:border-red-500 focus:ring-red-200" : ""}`}
                       />
                       {errors.phone && <p className="text-red-500 text-xs mt-1">{errors.phone}</p>}
                     </div>
@@ -322,7 +380,7 @@ export function ContactClientPage({
                       data-testid="contact-service-select"
                       value={formData.service}
                       onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                      className={`w-full px-4 py-3 border border-slate-200 rounded-lg text-slate-900 text-sm focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-200 transition-colors duration-150 bg-white ${!formData.service ? "text-slate-400" : ""} ${errors.service ? "border-red-500 focus:border-red-500 focus:ring-red-200" : ""}`}
+                      className={`w-full px-4 py-3 border border-slate-200 rounded-lg text-slate-900 text-base md:text-sm focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-200 transition-colors duration-150 bg-white ${!formData.service ? "text-slate-400" : ""} ${errors.service ? "border-red-500 focus:border-red-500 focus:ring-red-200" : ""}`}
                     >
                       <option value="" disabled className="text-slate-400">
                         {dict.form.servicePlaceholder}
@@ -345,7 +403,7 @@ export function ContactClientPage({
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder={dict.form.messagePlaceholder}
-                      className={`w-full px-4 py-3 border border-slate-200 rounded-lg text-slate-900 text-sm placeholder:text-slate-400 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-200 transition-colors duration-150 bg-white resize-y ${errors.message ? "border-red-500 focus:border-red-500 focus:ring-red-200" : ""}`}
+                      className={`w-full px-4 py-3 border border-slate-200 rounded-lg text-slate-900 text-base md:text-sm placeholder:text-slate-400 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-200 transition-colors duration-150 bg-white resize-y ${errors.message ? "border-red-500 focus:border-red-500 focus:ring-red-200" : ""}`}
                     />
                     {errors.message && <p className="text-red-500 text-xs mt-1">{errors.message}</p>}
                   </div>
