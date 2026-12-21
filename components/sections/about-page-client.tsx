@@ -91,8 +91,56 @@ export function AboutPageClient({ dict }: AboutPageClientProps) {
 
       <SectionSeparator />
 
-      {/* ─── 2. COMPANY PROFILE ──────────────────────────────────── */}
+      {/* ─── 2. TEAM GALLERY ─────────────────────────────────────── */}
       <section className="py-16 md:py-24 bg-slate-50 relative overflow-hidden">
+        <div className="absolute inset-0 bg-grid-slate-thin opacity-50 pointer-events-none" />
+
+        <div className="container relative mx-auto px-4 md:px-6">
+          <div className="max-w-3xl mb-14 text-flush-left">
+            <h2 className="heading-dominant text-slate-900 mb-6">
+              {dict.teamGallery.title}
+            </h2>
+            <p className="text-lg md:text-xl text-slate-600 max-w-2xl">
+              {dict.teamGallery.subtitle}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {dict.teamGallery.images.map((img, idx) => (
+              <div
+                key={idx}
+                className="relative rounded-xl overflow-hidden aspect-4/3 shadow-card-subtle border border-slate-200 bg-slate-100"
+              >
+                <Image
+                  src={img.src}
+                  alt={img.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-linear-to-t from-slate-900/75 via-slate-900/20 to-transparent" />
+
+                <div className="absolute inset-0 p-6 flex flex-col justify-end text-left">
+                  <span className="text-[11px] font-semibold text-primary-300 tracking-wider uppercase mb-1">
+                    {img.category}
+                  </span>
+                  <h3 className="text-lg font-bold text-white tracking-tight mb-1">
+                    {img.title}
+                  </h3>
+                  <p className="text-xs text-slate-200 leading-relaxed">
+                    {img.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <SectionSeparator />
+
+      {/* ─── 3. COMPANY PROFILE ──────────────────────────────────── */}
+      <section className="py-16 md:py-24 bg-white relative overflow-hidden">
         <div className="absolute inset-0 bg-grid-slate-thin opacity-50 pointer-events-none" />
 
         <div className="container relative mx-auto px-4 md:px-6">
@@ -114,7 +162,7 @@ export function AboutPageClient({ dict }: AboutPageClientProps) {
               </div>
 
               {/* Highlight */}
-              <div className="p-5 rounded-xl border border-primary-200/80 bg-white flex items-start gap-4 shadow-card-subtle">
+              <div className="p-5 rounded-xl border border-primary-200/80 bg-slate-50/70 flex items-start gap-4">
                 <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-primary-50 border border-primary-100 text-primary-700 shrink-0">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
@@ -226,8 +274,8 @@ export function AboutPageClient({ dict }: AboutPageClientProps) {
 
       <SectionSeparator />
 
-      {/* ─── 3. CERTIFICATIONS ───────────────────────────────────── */}
-      <section className="py-16 md:py-24 bg-white relative overflow-hidden">
+      {/* ─── 4. CERTIFICATIONS ───────────────────────────────────── */}
+      <section className="py-16 md:py-24 bg-slate-50 relative overflow-hidden">
         <div className="absolute inset-0 bg-grid-slate-thin opacity-50 pointer-events-none" />
 
         <div className="container relative mx-auto px-4 md:px-6">
@@ -273,8 +321,8 @@ export function AboutPageClient({ dict }: AboutPageClientProps) {
 
       <SectionSeparator />
 
-      {/* ─── 4. EQUIPMENT ────────────────────────────────────────── */}
-      <section className="py-16 md:py-24 bg-slate-50 relative overflow-hidden">
+      {/* ─── 5. EQUIPMENT ────────────────────────────────────────── */}
+      <section className="py-16 md:py-24 bg-white relative overflow-hidden">
         <div className="absolute inset-0 bg-grid-slate-thin opacity-50 pointer-events-none" />
 
         <div className="container relative mx-auto px-4 md:px-6">
@@ -311,54 +359,6 @@ export function AboutPageClient({ dict }: AboutPageClientProps) {
                     </li>
                   ))}
                 </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <SectionSeparator />
-
-      {/* ─── 5. TEAM GALLERY ─────────────────────────────────────── */}
-      <section className="py-16 md:py-24 bg-white relative overflow-hidden">
-        <div className="absolute inset-0 bg-grid-slate-thin opacity-50 pointer-events-none" />
-
-        <div className="container relative mx-auto px-4 md:px-6">
-          <div className="max-w-3xl mb-14 text-flush-left">
-            <h2 className="heading-dominant text-slate-900 mb-6">
-              {dict.teamGallery.title}
-            </h2>
-            <p className="text-lg md:text-xl text-slate-600 max-w-2xl">
-              {dict.teamGallery.subtitle}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {dict.teamGallery.images.map((img, idx) => (
-              <div
-                key={idx}
-                className="relative rounded-xl overflow-hidden aspect-4/3 shadow-card-subtle border border-slate-200 bg-slate-100"
-              >
-                <Image
-                  src={img.src}
-                  alt={img.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-linear-to-t from-slate-900/75 via-slate-900/20 to-transparent" />
-
-                <div className="absolute inset-0 p-6 flex flex-col justify-end text-left">
-                  <span className="text-[11px] font-semibold text-primary-300 tracking-wider uppercase mb-1">
-                    {img.category}
-                  </span>
-                  <h3 className="text-lg font-bold text-white tracking-tight mb-1">
-                    {img.title}
-                  </h3>
-                  <p className="text-xs text-slate-200 leading-relaxed">
-                    {img.description}
-                  </p>
-                </div>
               </div>
             ))}
           </div>

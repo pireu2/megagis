@@ -334,22 +334,23 @@ export function ProjectsPageClient({ dict }: ProjectsPageClientProps) {
       <AnimatePresence>
         {activeModalProject && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
-            {/* Backdrop extending 300px beyond all viewport edges (overcomes mobile browser address bar dynamic height changes) */}
+            {/* Dimmed Backdrop (no blur for smooth performance) */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              transition={{ duration: 0.15 }}
               onClick={() => setActiveModalProject(null)}
-              className="fixed -inset-[300px] bg-slate-950/60 backdrop-blur-md"
+              className="fixed inset-0 bg-slate-950/55"
             />
 
             {/* Modal Window */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 15 }}
+              initial={{ opacity: 0, scale: 0.97, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 15 }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
-              className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-white rounded-2xl shadow-xl border border-slate-200 p-6 md:p-8 z-10"
+              exit={{ opacity: 0, scale: 0.97, y: 10 }}
+              transition={{ duration: 0.18, ease: [0.32, 0.72, 0, 1] }}
+              className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-white rounded-xl shadow-xl border border-slate-200 p-6 md:p-8 z-10"
             >
               {/* Close Button */}
               <button

@@ -92,7 +92,7 @@ export function FaqClient({ lang, dict }: FaqClientProps) {
                     return (
                       <div
                         key={item.id}
-                        className="border border-slate-200 rounded-2xl overflow-hidden bg-white hover:border-primary-200 transition-colors"
+                        className="border border-slate-200 rounded-xl overflow-hidden bg-white hover:border-primary-200 transition-colors duration-150"
                         data-testid={`faq-item-${item.id}`}
                       >
                         {/* Accordion Trigger */}
@@ -126,10 +126,10 @@ export function FaqClient({ lang, dict }: FaqClientProps) {
                               <div className="px-5 pb-6 pt-0 border-t border-slate-100 text-slate-600 leading-relaxed">
                                 {/* Takeaway callout */}
                                 {item.takeaway && (
-                                  <div className="bg-primary-50 border-l-4 border-primary-600 p-4 rounded-xl mb-4 mt-4">
-                                    <div className="flex items-start gap-3">
-                                      <CheckCircle2 className="h-5 w-5 text-primary-600 shrink-0 mt-0.5" />
-                                      <p className="text-sm font-semibold text-primary-950 leading-relaxed">
+                                  <div className="bg-primary-50/70 border border-primary-200/80 px-4 py-3 rounded-lg mb-3 mt-4">
+                                    <div className="flex items-start gap-2.5">
+                                      <CheckCircle2 className="h-4 w-4 text-primary-700 shrink-0 mt-0.5" />
+                                      <p className="text-sm font-medium text-slate-900 leading-snug">
                                         {item.takeaway}
                                       </p>
                                     </div>
