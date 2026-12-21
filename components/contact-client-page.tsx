@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { track } from "@vercel/analytics";
+import { GOOGLE_MAPS_URL } from "@/lib/metadata";
 import {
   MapPin,
   Phone,
@@ -225,15 +226,21 @@ export function ContactClientPage({
                   </div>
                 </a>
 
-                <div className="flex items-start gap-4 py-4 border-b border-slate-100 last:border-0">
+                <a
+                  href={GOOGLE_MAPS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => track("maps_click", { location: "contact_page" })}
+                  className="flex items-start gap-4 py-4 border-b border-slate-100 last:border-0 group"
+                >
                   <div className="h-10 w-10 rounded-lg bg-primary-50 border border-primary-100 text-primary-700 flex items-center justify-center shrink-0">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
                     <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">{dict.details.addressLabel}</div>
-                    <div className="text-sm font-semibold text-slate-900 mt-0.5">{dict.details.addressValue}</div>
+                    <div className="text-sm font-semibold text-slate-900 mt-0.5 group-hover:text-primary-600 transition-colors duration-150">{dict.details.addressValue}</div>
                   </div>
-                </div>
+                </a>
 
                 <div className="flex items-start gap-4 py-4 border-b border-slate-100 last:border-0">
                   <div className="h-10 w-10 rounded-lg bg-primary-50 border border-primary-100 text-primary-700 flex items-center justify-center shrink-0">

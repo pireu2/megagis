@@ -2,6 +2,9 @@ import type { Locale } from "@/lib/i18n";
 
 export const SITE_URL = "https://megagis.ro";
 
+export const GOOGLE_MAPS_URL =
+  "https://www.google.com/maps/search/?api=1&query=MegaGIS+SRL+T%C3%A2rgovi%C8%99te";
+
 export const OG_IMAGE = {
   url: `${SITE_URL}/og-image.jpg`,
   width: 1200,

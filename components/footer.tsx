@@ -3,6 +3,7 @@
 import { MapPin, Phone, Mail } from "lucide-react";
 import Image from "next/image";
 import { track } from "@vercel/analytics";
+import { GOOGLE_MAPS_URL } from "@/lib/metadata";
 import { LocaleLink } from "@/components/locale-link";
 import type { Locale, FooterDict } from "@/lib/i18n";
 
@@ -172,14 +173,20 @@ export function Footer({ lang, dict }: FooterProps) {
               {dict.contact}
             </h3>
             <div className="space-y-3">
-              <div className="glass-card p-4 rounded-lg border border-slate-200 relative overflow-hidden">
+              <a
+                href={GOOGLE_MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => track("maps_click", { location: "footer" })}
+                className="glass-card block p-4 rounded-lg border border-slate-200 hover:border-primary-300 transition-colors group relative overflow-hidden"
+              >
                 <div className="flex items-start gap-3">
                   <MapPin className="h-4 w-4 text-primary-600 mt-0.5 shrink-0" />
-                  <span className="text-xs text-slate-600 leading-relaxed">
+                  <span className="text-xs text-slate-600 leading-relaxed group-hover:text-primary-600 transition-colors">
                     {dict.contactInfo.address}
                   </span>
                 </div>
-              </div>
+              </a>
               <a
                 href={`tel:${dict.contactInfo.phone.replace(/\s/g, "")}`}
                 onClick={() => track("phone_click", { location: "footer" })}

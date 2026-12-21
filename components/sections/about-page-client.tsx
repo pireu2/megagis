@@ -6,6 +6,7 @@ import {
   ShieldCheck,
   Phone,
   Mail,
+  MapPin,
   FileText,
   Cpu,
   Compass,
@@ -13,6 +14,8 @@ import {
   Car,
   Terminal,
 } from "lucide-react";
+import { track } from "@vercel/analytics";
+import { GOOGLE_MAPS_URL } from "@/lib/metadata";
 import type { AboutPageDict } from "@/lib/i18n";
 import { SectionSeparator } from "./section-separator";
 
@@ -216,10 +219,6 @@ export function AboutPageClient({ dict }: AboutPageClientProps) {
                       label: dict.profile.legalDetails.ancpiLabel,
                       value: dict.profile.legalDetails.ancpi,
                     },
-                    {
-                      label: dict.profile.legalDetails.addressLabel,
-                      value: dict.profile.legalDetails.address,
-                    },
                   ].map((row, i) => (
                     <div
                       key={i}
@@ -233,6 +232,25 @@ export function AboutPageClient({ dict }: AboutPageClientProps) {
                       </div>
                     </div>
                   ))}
+
+                  {/* Address */}
+                  <a
+                    href={GOOGLE_MAPS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => track("maps_click", { location: "about_page" })}
+                    className="py-3 border-b border-slate-100 flex items-center gap-2 group hover:text-primary-600 transition-colors duration-150"
+                  >
+                    <MapPin className="w-4 h-4 text-primary-600 shrink-0" />
+                    <div>
+                      <div className="text-xs text-slate-500 uppercase tracking-wider font-medium">
+                        {dict.profile.legalDetails.addressLabel}
+                      </div>
+                      <div className="text-sm font-semibold text-slate-900 group-hover:text-primary-600 transition-colors duration-150 mt-0.5">
+                        {dict.profile.legalDetails.address}
+                      </div>
+                    </div>
+                  </a>
 
                   {/* Phone */}
                   <a
