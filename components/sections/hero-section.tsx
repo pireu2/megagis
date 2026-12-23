@@ -14,7 +14,7 @@ interface HeroSectionProps {
 
 export function HeroSection({ lang, dict, bgVideoSrc }: HeroSectionProps) {
   return (
-    <section className="relative overflow-hidden bg-slate-50 mt-14 min-h-[calc(100vh-3.5rem)] pt-6 md:pt-12 pb-6 md:pb-30 flex flex-col justify-center">
+    <section className="relative overflow-hidden bg-slate-50 mt-14 min-h-[calc(100vh-3.5rem)] pt-12 md:pt-16 pb-12 md:pb-16 flex flex-col justify-center">
       {/* Background Image / Video Layer */}
       {bgVideoSrc ? (
         <video
@@ -23,7 +23,7 @@ export function HeroSection({ lang, dict, bgVideoSrc }: HeroSectionProps) {
           loop
           muted
           playsInline
-          className="absolute inset-0 w-full h-full object-cover opacity-10 pointer-events-none"
+          className="absolute inset-0 w-full h-full object-cover opacity-15 pointer-events-none"
         />
       ) : (
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -33,18 +33,37 @@ export function HeroSection({ lang, dict, bgVideoSrc }: HeroSectionProps) {
             fill
             priority
             fetchPriority="high"
-            quality={50}
-            sizes="(max-width: 768px) 640px, 100vw"
-            className="object-cover object-center opacity-10 grayscale-[30%]"
+            quality={75}
+            sizes="100vw"
+            className="object-cover object-[center_22%]"
           />
         </div>
       )}
 
-      {/* Radial & Gradient Depth Overlay */}
-      <div className="absolute inset-0 bg-linear-to-b from-white/90 via-white/80 to-slate-50 pointer-events-none" />
+      {/* Desktop Translucent Directional Veil */}
+      <div
+        className="hidden lg:block absolute inset-0 pointer-events-none bg-[linear-gradient(90deg,rgba(248,250,252,0.78)_0%,rgba(248,250,252,0.62)_34%,rgba(248,250,252,0.22)_54%,rgba(248,250,252,0.04)_76%,transparent_100%)]"
+        aria-hidden="true"
+      />
+
+      {/* Mobile Readability Wash */}
+      <div
+        className="lg:hidden absolute inset-0 pointer-events-none bg-[linear-gradient(180deg,rgba(248,250,252,0.80)_0%,rgba(248,250,252,0.66)_55%,rgba(248,250,252,0.86)_100%)]"
+        aria-hidden="true"
+      />
+
+      {/* Top Navbar Blend & Bottom Grounding Fade */}
+      <div
+        className="absolute top-0 inset-x-0 h-20 pointer-events-none bg-gradient-to-b from-white/55 via-white/10 to-transparent"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute bottom-0 inset-x-0 h-24 pointer-events-none bg-gradient-to-t from-slate-50/75 via-slate-50/20 to-transparent"
+        aria-hidden="true"
+      />
 
       {/* Square Grid Background */}
-      <div className="absolute inset-0 bg-grid-slate-thin opacity-50 pointer-events-none mix-blend-multiply" />
+      <div className="absolute inset-0 bg-grid-slate-thin opacity-25 pointer-events-none mix-blend-multiply" />
 
       {/* Noise Texture */}
       <div
@@ -56,22 +75,22 @@ export function HeroSection({ lang, dict, bgVideoSrc }: HeroSectionProps) {
 
       <div className="container relative z-10 mx-auto px-4 md:px-6 flex flex-col justify-center h-full">
         {/* Main Content Area */}
-        <div className="max-w-5xl text-flush-left">
+        <div className="max-w-2xl lg:max-w-3xl text-flush-left">
           {/* Subtle Overline badge */}
-          <div className="flex items-center gap-2 mb-4 md:mb-8 text-sm font-medium text-slate-500">
+          <div className="flex items-center gap-2 mb-4 md:mb-6 text-sm font-medium text-slate-600">
             <ShieldCheck className="h-4 w-4 text-primary-600" />
-            <span className="text-slate-700 font-semibold">
+            <span className="text-slate-800 font-semibold">
               {dict.ancpiBadge ?? "ANCPI Clasa I"}
             </span>
           </div>
 
           {/* Massive Swiss Typography Heading */}
-          <h1 className="heading-massive text-slate-900 mb-6 md:mb-8 tracking-tight leading-[0.95] max-w-5xl">
+          <h1 className="heading-massive text-slate-900 mb-6 md:mb-7 tracking-tight leading-[0.96] max-w-3xl">
             {dict.title}
           </h1>
 
           {/* Description */}
-          <p className="text-base md:text-lg lg:text-xl text-slate-600 leading-relaxed max-w-3xl mb-8 md:mb-10">
+          <p className="text-base md:text-lg lg:text-xl text-slate-800 leading-relaxed max-w-xl mb-8 md:mb-9">
             {dict.description}
           </p>
 
@@ -92,7 +111,7 @@ export function HeroSection({ lang, dict, bgVideoSrc }: HeroSectionProps) {
               <Button
                 variant="outline"
                 size="default"
-                className="group text-sm md:text-base md:px-7 md:py-6 border-slate-200 bg-white/80 text-slate-700 hover:bg-slate-100 hover:border-slate-300 hover:text-slate-900"
+                className="group text-sm md:text-base md:px-7 md:py-6 border-slate-200 bg-white/90 backdrop-blur-sm text-slate-700 hover:bg-white hover:border-slate-300 hover:text-slate-900"
               >
                 {dict.secondaryCta}
                 <ArrowRight className="h-4 w-4 md:h-5 md:w-5 transition-transform duration-150 group-hover:translate-x-1" />
@@ -101,9 +120,9 @@ export function HeroSection({ lang, dict, bgVideoSrc }: HeroSectionProps) {
           </div>
         </div>
 
-        {/* Key Authority Indicators / Trust Bar */}
-        <div className="mt-8 md:mt-12">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
+        {/* Glassmorphic Key Authority Indicators / Trust Bar */}
+        <div className="mt-10 md:mt-14">
+          <div className="rounded-xl border border-slate-200/90 bg-white/85 backdrop-blur-md p-5 md:p-6 shadow-card-subtle grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
             <div className="flex flex-col">
               <span className="text-2xl md:text-4xl font-bold text-slate-900 tracking-tight tabular-nums">
                 {dict.trustCards?.ancpi.value ?? "Clasa I"}

@@ -13,7 +13,10 @@ const ALLOWED_SERVICES: Record<string, string> = {
   consultanta: "Consultanță Tehnică & Urbanism",
 };
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_REGEX =
+  /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/;
+
+const MAX_BODY_BYTES = 16384;
 
 function escapeHtml(value: string): string {
   return value
@@ -55,19 +58,36 @@ function isRateLimited(ip: string): boolean {
   return false;
 }
 
+function getAllowedHostnames(): Set<string> {
+  const allowed = new Set<string>([
+    "megagis.ro",
+    "www.megagis.ro",
+    "localhost",
+    "127.0.0.1",
+  ]);
+  const envUrls = [
+    process.env.VERCEL_URL,
+    process.env.VERCEL_BRANCH_URL,
+    process.env.VERCEL_PROJECT_PRODUCTION_URL,
+  ];
+  for (const raw of envUrls) {
+    if (!raw) continue;
+    const normalized = raw.replace(/^https?:\/\//, "").split("/")[0]?.trim();
+    if (normalized) {
+      allowed.add(normalized);
+    }
+  }
+  return allowed;
+}
+
 function isAllowedOrigin(request: Request): boolean {
-  const origin = request.headers.get("origin");
-  if (!origin) return true;
+  const sourceHeader =
+    request.headers.get("origin") || request.headers.get("referer");
+  if (!sourceHeader) return false;
 
   try {
-    const { hostname } = new URL(origin);
-    return (
-      hostname === "megagis.ro" ||
-      hostname === "www.megagis.ro" ||
-      hostname.endsWith(".vercel.app") ||
-      hostname === "localhost" ||
-      hostname === "127.0.0.1"
-    );
+    const { hostname } = new URL(sourceHeader);
+    return getAllowedHostnames().has(hostname);
   } catch {
     return false;
   }
@@ -87,6 +107,14 @@ export async function POST(request: Request) {
       return NextResponse.json(
         { error: "Prea multe cereri. Te rugăm să încerci din nou peste câteva minute." },
         { status: 429 }
+      );
+    }
+
+    const contentLength = request.headers.get("content-length");
+    if (contentLength && Number(contentLength) > MAX_BODY_BYTES) {
+      return NextResponse.json(
+        { error: "Cererea depășește dimensiunea maximă permisă." },
+        { status: 413 }
       );
     }
 

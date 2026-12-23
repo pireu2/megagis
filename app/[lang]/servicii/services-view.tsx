@@ -254,7 +254,7 @@ export function ServicesView({
                             </span>
                           </LocaleLink>
                           <LocaleLink
-                            href="/contact"
+                            href={`/contact?service=${canonicalSlugByKey[key]}`}
                             lang={lang}
                             className="text-sm font-medium text-slate-600 hover:text-slate-900 underline underline-offset-4 transition-colors duration-150"
                           >

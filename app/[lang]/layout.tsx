@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { JsonLd } from "@/components/json-ld";
@@ -109,7 +108,7 @@ export default async function LocaleLayout({
         <JsonLd lang={locale} />
       </head>
       <body
-        className={`${GeistSans.variable} ${GeistMono.variable} antialiased min-h-screen flex flex-col`}
+        className={`${GeistSans.variable} antialiased min-h-screen flex flex-col`}
       >
         <MotionProvider>
           <Header

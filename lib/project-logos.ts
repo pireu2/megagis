@@ -58,7 +58,7 @@ export function getProjectLogo(item: {
   if (combined.includes("vâlcea") || combined.includes("valcea")) return { src: "/logos/counties/stema_valcea.svg", alt: "Stema Județului Vâlcea" };
   if (combined.includes("dolj")) return { src: "/logos/counties/stema_dolj.svg", alt: "Stema Județului Dolj" };
   if (combined.includes("bistrița") || combined.includes("bistrita")) return { src: "/logos/counties/stema_bistrita_nasaud.svg", alt: "Stema Județului Bistrița-Năsăud" };
-  if (combined.includes("dâmbovița") || combined.includes("dambovita")) return { src: "/logos/counties/stema_dambovita.svg", alt: "Stema Județului Dâmbovița" };
+  if (combined.includes("dâmbovița") || combined.includes("dambovita")) return { src: "/logos/counties/stema_dambovita.webp", alt: "Stema Județului Dâmbovița" };
   if (combined.includes("brăila") || combined.includes("braila")) return { src: "/logos/counties/stema_braila.svg", alt: "Stema Județului Brăila" };
   if (combined.includes("cluj")) return { src: "/logos/counties/stema_cluj.png", alt: "Stema Județului Cluj" };
   if (combined.includes("bihor")) return { src: "/logos/counties/stema_bihor.png", alt: "Stema Județului Bihor" };

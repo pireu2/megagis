@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { track } from "@vercel/analytics";
@@ -169,9 +169,9 @@ export function ContactClientPage({
     setIsSubmitted(false);
   };
 
-  const handleServicePrefill = (serviceValue: string) => {
-    setFormData((prev) => (prev.service ? prev : { ...prev, service: serviceValue }));
-  };
+  const handleServicePrefill = useCallback((serviceValue: string) => {
+    setFormData((prev) => ({ ...prev, service: serviceValue }));
+  }, []);
 
   return (
     <div className="flex min-h-screen flex-col bg-white text-slate-900 selection:bg-primary-200 selection:text-primary-900 relative">

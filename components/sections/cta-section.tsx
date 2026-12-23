@@ -10,9 +10,10 @@ interface CtaSectionProps {
   lang: Locale;
   dict: CtaSectionDict;
   contactInfo: FooterDict["contactInfo"];
+  serviceSlug?: string;
 }
 
-export function CtaSection({ lang, dict, contactInfo }: CtaSectionProps) {
+export function CtaSection({ lang, dict, contactInfo, serviceSlug }: CtaSectionProps) {
   return (
     <section className="section-padding-swiss bg-slate-50 relative overflow-hidden">
       {/* Square Grid Background */}
@@ -30,7 +31,10 @@ export function CtaSection({ lang, dict, contactInfo }: CtaSectionProps) {
 
           {/* CTA Buttons */}
           <div className="flex flex-row flex-wrap items-start gap-3 md:gap-4 mb-12">
-            <LocaleLink href="/contact" lang={lang}>
+            <LocaleLink
+              href={serviceSlug ? `/contact?service=${serviceSlug}` : "/contact"}
+              lang={lang}
+            >
               <Button
                 variant="accent"
                 size="default"

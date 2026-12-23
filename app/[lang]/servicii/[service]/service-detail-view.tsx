@@ -1,22 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { track } from "@vercel/analytics";
-import {
-  Map,
-  Compass,
-  Globe,
-  Trees,
-  Briefcase,
-  ArrowRight,
-  CheckCircle2,
-  ShieldCheck,
-  FileText,
-  Layers,
-  ChevronRight,
-  Phone,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { LocaleLink } from "@/components/locale-link";
+import { Button } from "@/components/ui/button";
+import { CtaSection } from "@/components/sections/cta-section";
 import { SectionSeparator } from "@/components/sections/section-separator";
 import type {
   Locale,
@@ -35,14 +23,6 @@ interface ServiceDetailViewProps {
   contactInfo: FooterDict["contactInfo"];
 }
 
-const serviceIcons: Record<string, typeof Map> = {
-  "cadastru-sistematic": Map,
-  "topografie-geodezie": Compass,
-  "gis-cartografie": Globe,
-  "registrul-spatiilor-verzi": Trees,
-  "consultanta-tehnica": Briefcase,
-};
-
 const serviceCategoryToSlugMap: Record<string, string> = {
   cadastral: "cadastru-sistematic",
   topography: "topografie-geodezie",
@@ -51,21 +31,25 @@ const serviceCategoryToSlugMap: Record<string, string> = {
   consulting: "consultanta-tehnica",
 };
 
+const heroImagePositionMap: Record<string, string> = {
+  "cadastru-sistematic": "object-[38%_22%]",
+  "topografie-geodezie": "object-[55%_25%]",
+  "gis-cartografie": "object-[50%_30%]",
+  "registrul-spatiilor-verzi": "object-[48%_25%]",
+  "consultanta-tehnica": "object-[42%_22%]",
+};
+
 const uiCopy: Record<
   Locale,
   {
     home: string;
     services: string;
-    techSpecsBtn: string;
-    keyFeaturesHeading: string;
-    qualityTitle: string;
     qualityDescription: string;
+    keyFeaturesHeading: string;
     workflowFallbackHeading: string;
     useCasesFallbackHeading: string;
     b2gLabel: string;
     b2bLabel: string;
-    ctaBadge: string;
-    ctaTitlePrefix: string;
     otherServicesHeading: string;
     learnMore: string;
   }
@@ -73,52 +57,40 @@ const uiCopy: Record<
   ro: {
     home: "Acasă",
     services: "Servicii",
-    techSpecsBtn: "Specificații Tehnice",
-    keyFeaturesHeading: "Caracteristici Tehnice Principale",
-    qualityTitle: "ANCPI Clasa I & Standarde ISO",
     qualityDescription:
       "Executat de ingineri autorizați ANCPI Clasa I, în conformitate cu normele DocCad, e-Terra și ISO 9001/27001.",
+    keyFeaturesHeading: "Capabilități cheie",
     workflowFallbackHeading: "Flux Tehnologic Ingineresc",
     useCasesFallbackHeading: "Beneficiari & Domenii de Aplicare",
     b2gLabel: "B2G · Sector Public",
     b2bLabel: "B2B · Sector Privat",
-    ctaBadge: "Consultare Tehnică Gratuită",
-    ctaTitlePrefix: "Solicită o ofertă pentru",
-    otherServicesHeading: "Explorează și celelalte servicii Megagis",
+    otherServicesHeading: "Alte servicii Megagis",
     learnMore: "Află detalii",
   },
   en: {
     home: "Home",
     services: "Services",
-    techSpecsBtn: "Technical Specifications",
-    keyFeaturesHeading: "Key Technical Features",
-    qualityTitle: "ANCPI Class I & ISO Standards",
     qualityDescription:
       "Executed by ANCPI Class I authorized engineers in strict compliance with DocCad, e-Terra, and ISO 9001/27001.",
+    keyFeaturesHeading: "Key capabilities",
     workflowFallbackHeading: "Engineering Workflow",
     useCasesFallbackHeading: "Target Audience & Use Cases",
     b2gLabel: "B2G · Public Sector",
     b2bLabel: "B2B · Private Sector",
-    ctaBadge: "Free Technical Consultation",
-    ctaTitlePrefix: "Request a Proposal for",
-    otherServicesHeading: "Explore Other Megagis Services",
+    otherServicesHeading: "Other Megagis Services",
     learnMore: "Learn more",
   },
   de: {
     home: "Startseite",
     services: "Dienstleistungen",
-    techSpecsBtn: "Technische Spezifikationen",
-    keyFeaturesHeading: "Technische Hauptmerkmale",
-    qualityTitle: "ANCPI Klasse I & ISO-Standards",
     qualityDescription:
       "Ausgeführt von ANCPI-Klasse-I-zertifizierten Ingenieuren gemäß DocCad-, e-Terra- und ISO-9001/27001-Standards.",
+    keyFeaturesHeading: "Kernkompetenzen",
     workflowFallbackHeading: "Technischer Arbeitsablauf",
     useCasesFallbackHeading: "Zielgruppen & Anwendungsbereiche",
     b2gLabel: "B2G · Öffentlicher Sektor",
     b2bLabel: "B2B · Privatsektor",
-    ctaBadge: "Kostenlose Fachberatung",
-    ctaTitlePrefix: "Angebot anfordern für",
-    otherServicesHeading: "Weitere Megagis-Dienstleistungen entdecken",
+    otherServicesHeading: "Weitere Megagis-Dienstleistungen",
     learnMore: "Mehr erfahren",
   },
 };
@@ -132,101 +104,136 @@ export function ServiceDetailView({
   contactInfo,
 }: ServiceDetailViewProps) {
   const copy = uiCopy[lang] ?? uiCopy.ro;
-  const IconComponent = serviceIcons[canonicalSlug] || Map;
+  const imagePosition =
+    heroImagePositionMap[canonicalSlug] ?? "object-center";
 
   const otherServicesKeys = (
     Object.keys(allCategories) as Array<keyof ServicesPageDict["categories"]>
   ).filter((key) => allCategories[key].id !== item.id);
 
   const bentoItems = item.bentoFeatures ?? [];
-  const hasOddBentoRemainder = bentoItems.length % 2 === 1;
 
   return (
     <div className="flex min-h-screen flex-col bg-white selection:bg-primary-200 selection:text-primary-900">
-      {/* 1. HERO & BREADCRUMB SECTION */}
-      <section className="relative pt-28 md:pt-36 pb-16 md:pb-24 bg-slate-50 border-b border-slate-200/80">
-        <div className="absolute inset-0 bg-grid-slate-thin opacity-50 pointer-events-none" />
+      {/* 1. FULL-BLEED PHOTOGRAPHIC HERO + GLASSMORPHIC KPI BAR */}
+      <section className="relative overflow-hidden bg-slate-50 pt-24 md:pt-32 pb-12 md:pb-16">
+        {/* Background Field Photograph */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+          <Image
+            src={item.imagePath}
+            alt={item.title}
+            fill
+            priority
+            quality={75}
+            sizes="100vw"
+            className={`object-cover ${imagePosition}`}
+          />
+        </div>
 
-        <div className="container relative mx-auto px-4 md:px-6">
-          {/* Breadcrumbs */}
+        {/* Desktop Translucent Directional Veil */}
+        <div
+          className="hidden lg:block absolute inset-0 pointer-events-none bg-[linear-gradient(90deg,rgba(248,250,252,0.80)_0%,rgba(248,250,252,0.66)_36%,rgba(248,250,252,0.24)_56%,rgba(248,250,252,0.05)_78%,transparent_100%)]"
+          aria-hidden="true"
+        />
+
+        {/* Mobile Readability Wash */}
+        <div
+          className="lg:hidden absolute inset-0 pointer-events-none bg-[linear-gradient(180deg,rgba(248,250,252,0.82)_0%,rgba(248,250,252,0.68)_55%,rgba(248,250,252,0.88)_100%)]"
+          aria-hidden="true"
+        />
+
+        {/* Top Navbar Blend & Bottom Grounding Fade */}
+        <div
+          className="absolute top-0 inset-x-0 h-20 pointer-events-none bg-gradient-to-b from-white/55 via-white/10 to-transparent"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute bottom-0 inset-x-0 h-24 pointer-events-none bg-gradient-to-t from-slate-50/75 via-slate-50/20 to-transparent"
+          aria-hidden="true"
+        />
+
+        {/* Subtle Swiss Grid Texture */}
+        <div
+          className="absolute inset-0 bg-grid-slate-thin opacity-25 pointer-events-none mix-blend-multiply"
+          aria-hidden="true"
+        />
+
+        <div className="container relative z-10 mx-auto px-4 md:px-6">
+          {/* Plain Breadcrumbs */}
           <nav
-            className="flex items-center gap-2 text-xs md:text-sm font-medium text-slate-500 mb-8 overflow-x-auto no-scrollbar"
+            className="flex items-center gap-2 text-xs sm:text-sm text-slate-600 mb-6 overflow-x-auto no-scrollbar"
             aria-label="Breadcrumb"
           >
             <LocaleLink
               href="/"
               lang={lang}
-              className="hover:text-primary-600 transition-colors duration-150 shrink-0"
+              className="hover:text-primary-700 transition-colors duration-150 shrink-0"
             >
               {copy.home}
             </LocaleLink>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+            <span className="text-slate-400 shrink-0" aria-hidden="true">
+              /
+            </span>
             <LocaleLink
               href="/servicii"
               lang={lang}
-              className="hover:text-primary-600 transition-colors duration-150 shrink-0"
+              className="hover:text-primary-700 transition-colors duration-150 shrink-0"
             >
               {copy.services}
             </LocaleLink>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-            <span className="text-slate-900 font-semibold truncate">
+            <span className="text-slate-400 shrink-0" aria-hidden="true">
+              /
+            </span>
+            <span className="text-slate-900 font-medium truncate">
               {item.title}
             </span>
           </nav>
 
-          <div className="max-w-4xl text-flush-left mb-10">
-            {/* Credential / Category line */}
-            <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-primary-700 mb-4">
-              <ShieldCheck className="w-4 h-4 text-primary-600 shrink-0" />
-              <span>{item.badge}</span>
-            </div>
-
-            {/* Dominant Title */}
+          {/* Left-Anchored Dominant Typography & CTAs */}
+          <div className="max-w-2xl text-flush-left">
             <h1
-              className="heading-dominant text-slate-900 mb-6 text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.08]"
+              className="heading-dominant text-slate-900 mb-5 text-3xl sm:text-5xl md:text-[3.25rem] lg:text-6xl font-bold tracking-tight leading-[1.06]"
               data-testid="service-hero-title"
             >
               {item.title}
             </h1>
 
-            {/* Description */}
-            <p className="text-base md:text-lg lg:text-xl text-slate-600 leading-relaxed max-w-3xl mb-8">
+            <p className="text-base md:text-lg lg:text-xl text-slate-800 leading-relaxed max-w-xl mb-7">
               {item.description}
             </p>
 
-            {/* CTAs */}
-            <div className="flex flex-wrap items-center gap-3 md:gap-4">
-              <LocaleLink
-                href={`/contact?service=${canonicalSlug}`}
-                lang={lang}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[44px] rounded-lg bg-accent hover:bg-[var(--accent-amber-hover)] text-accent-foreground font-semibold text-sm md:text-base shadow-sm transition-colors duration-150 active:scale-[0.98]"
-                data-testid="service-quote-btn"
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+              <Button
+                asChild
+                variant="accent"
+                size="lg"
+                className="h-auto min-h-[44px] py-3 px-6 whitespace-normal text-left leading-snug max-w-full"
               >
-                <span>{item.ctaText}</span>
-                <ArrowRight className="w-4 h-4 shrink-0" />
-              </LocaleLink>
-              <a
-                href="#specificatii"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[44px] rounded-lg bg-white hover:bg-slate-100 text-slate-700 font-semibold text-sm md:text-base border border-slate-300 transition-colors duration-150 active:scale-[0.98]"
-              >
-                <FileText className="w-4 h-4 text-slate-500 shrink-0" />
-                <span>{copy.techSpecsBtn}</span>
-              </a>
+                <LocaleLink
+                  href={`/contact?service=${canonicalSlug}`}
+                  lang={lang}
+                  data-testid="service-quote-btn"
+                >
+                  <span>{item.ctaText}</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
+                </LocaleLink>
+              </Button>
             </div>
           </div>
 
-          {/* Hero Stats Grid */}
+          {/* Glassmorphic Typographic KPI Bar */}
           {item.heroStats && item.heroStats.length > 0 && (
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mt-10">
+            <div className="mt-10 md:mt-12 rounded-xl border border-slate-200/90 bg-white/85 backdrop-blur-md p-5 md:p-6 shadow-card-subtle grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
               {item.heroStats.map((stat, idx) => (
-                <div
-                  key={idx}
-                  className="p-4 md:p-5 rounded-xl border border-slate-200 bg-white shadow-card-subtle min-w-0"
-                >
-                  <div className="text-lg sm:text-xl md:text-2xl font-bold text-primary-600 leading-tight tracking-tight break-words tabular-nums">
+                <div key={idx} className="min-w-0">
+                  <div
+                    className={`text-2xl md:text-3xl font-bold leading-tight tracking-tight break-words tabular-nums ${
+                      idx === 1 ? "text-primary-600" : "text-slate-900"
+                    }`}
+                  >
                     {stat.value}
                   </div>
-                  <div className="text-xs md:text-sm font-medium text-slate-500 mt-1.5 leading-snug">
+                  <div className="text-xs sm:text-sm text-slate-600 mt-1 leading-snug">
                     {stat.label}
                   </div>
                 </div>
@@ -238,97 +245,67 @@ export function ServiceDetailView({
 
       <SectionSeparator />
 
-      {/* 2. FEATURE SHOWCASE + 12-COLUMN BENTO GRID */}
-      <section className="py-16 md:py-24 bg-white relative">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="max-w-3xl text-flush-left mb-10">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
+      {/* 2. CAPABILITIES & ASYMMETRIC FEATURE GRID */}
+      <section className="relative py-16 md:py-24 bg-white">
+        <div className="absolute inset-0 bg-grid-slate-thin opacity-40 pointer-events-none" />
+
+        <div className="container relative mx-auto px-4 md:px-6">
+          <div className="max-w-3xl text-flush-left mb-10 md:mb-12">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
               {item.subtitle}
             </h2>
           </div>
 
-          {/* Main Split Showcase Card */}
-          <div data-testid="service-bento-grid">
-            <div className="rounded-xl border border-slate-200 bg-white overflow-hidden shadow-card-subtle grid grid-cols-1 lg:grid-cols-12">
-              {/* Left: Clean uninterrupted field/equipment photo */}
-              <div className="lg:col-span-6 relative min-h-[260px] sm:min-h-[340px] bg-slate-100">
-                <Image
-                  src={item.imagePath}
-                  alt={item.title}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  priority
-                />
-                <div className="absolute inset-0 ring-1 ring-inset ring-slate-900/10 pointer-events-none" />
-              </div>
+          <div
+            className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch"
+            data-testid="service-bento-grid"
+          >
+            {/* Left: Featured Single-Level Capabilities Card */}
+            <div className="lg:col-span-5 rounded-xl border border-primary-600/30 bg-white p-6 md:p-8 shadow-card-subtle relative overflow-hidden flex flex-col">
+              <div className="absolute top-0 inset-x-0 h-0.5 bg-primary-600" />
+              <h3 className="text-lg font-bold text-slate-900 mb-5">
+                {copy.keyFeaturesHeading}
+              </h3>
 
-              {/* Right: Technical Features + Quality Certification Footer */}
-              <div className="lg:col-span-6 p-6 md:p-8 flex flex-col justify-between bg-white">
-                <div>
-                  <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider mb-5">
-                    {copy.keyFeaturesHeading}
-                  </h3>
-                  <div className="grid sm:grid-cols-2 gap-3.5">
-                    {item.features.map((feature, idx) => (
-                      <div key={idx} className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-primary-600 shrink-0 mt-1" />
-                        <span className="text-sm text-slate-700 leading-snug">
-                          {feature}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+              <ul className="space-y-3.5">
+                {item.features.map((feature, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-start gap-3 text-sm text-slate-700 leading-relaxed"
+                  >
+                    <span
+                      className="w-1.5 h-1.5 rounded-full bg-primary-600 mt-2 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
 
-                {/* Integrated Quality Guarantee Strip */}
-                <div className="mt-8 pt-6 border-t border-slate-100 flex items-start gap-3.5">
-                  <div className="w-9 h-9 rounded-lg bg-primary-50 border border-primary-100 flex items-center justify-center shrink-0">
-                    <IconComponent className="w-4 h-4 text-primary-700" />
-                  </div>
-                  <div>
-                    <div className="text-sm font-semibold text-slate-900">
-                      {copy.qualityTitle}
-                    </div>
-                    <p className="text-xs text-slate-600 leading-relaxed mt-0.5">
-                      {copy.qualityDescription}
-                    </p>
-                  </div>
-                </div>
-              </div>
+              <p className="mt-auto pt-6 border-t border-slate-100 text-xs text-slate-500 leading-relaxed">
+                {copy.qualityDescription}
+              </p>
             </div>
 
-            {/* Balanced 12-Column Bento Feature Cards */}
+            {/* Right: 2x2 Single-Level Cards */}
             {bentoItems.length > 0 && (
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-5 mt-6">
-                {bentoItems.map((bento, bIdx) => {
-                  const isLastOdd =
-                    hasOddBentoRemainder && bIdx === bentoItems.length - 1;
-                  const colSpanClass = isLastOdd
-                    ? "md:col-span-12"
-                    : bIdx % 4 === 0 || bIdx % 4 === 3
-                      ? "md:col-span-7"
-                      : "md:col-span-5";
-
-                  return (
-                    <div
-                      key={bIdx}
-                      className={`${colSpanClass} rounded-xl border border-slate-200 bg-white p-6 shadow-card-subtle flex flex-col`}
-                    >
-                      {bento.badge && (
-                        <span className="inline-block w-fit px-2.5 py-0.5 rounded-md text-xs font-semibold bg-primary-50 text-primary-700 mb-3 border border-primary-200/60">
-                          {bento.badge}
-                        </span>
-                      )}
-                      <h3 className="text-lg font-bold text-slate-900 mb-2">
-                        {bento.title}
-                      </h3>
-                      <p className="text-sm text-slate-600 leading-relaxed">
-                        {bento.description}
-                      </p>
+              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                {bentoItems.map((bento, bIdx) => (
+                  <div
+                    key={bIdx}
+                    className="rounded-xl border border-slate-200 bg-white p-6 shadow-card-subtle flex flex-col"
+                  >
+                    <div className="text-xs font-semibold text-primary-700 tabular-nums mb-2">
+                      {String(bIdx + 1).padStart(2, "0")}
                     </div>
-                  );
-                })}
+                    <h3 className="text-base font-bold text-slate-900 mb-2">
+                      {bento.title}
+                    </h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">
+                      {bento.description}
+                    </p>
+                  </div>
+                ))}
               </div>
             )}
           </div>
@@ -337,254 +314,155 @@ export function ServiceDetailView({
 
       <SectionSeparator />
 
-      {/* 3. TECHNICAL SPECIFICATIONS & DELIVERABLES */}
-      <section
-        id="specificatii"
-        className="py-16 md:py-24 bg-slate-50 scroll-mt-24"
-      >
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 items-stretch">
-            {/* Left: Specs Table */}
-            <div className="h-full rounded-xl border border-slate-200 bg-white p-6 md:p-8 shadow-card-subtle flex flex-col">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-lg bg-primary-50 border border-primary-100 flex items-center justify-center shrink-0">
-                  <Layers className="w-5 h-5 text-primary-700" />
-                </div>
-                <h3 className="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">
-                  {item.specsHeading}
-                </h3>
-              </div>
-
-              <div className="divide-y divide-slate-100 flex-1">
-                {item.specs.map((spec, idx) => (
-                  <div
-                    key={idx}
-                    className="py-3.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4 text-sm"
-                  >
-                    <span className="font-medium text-slate-500">
-                      {spec.label}
-                    </span>
-                    <span className="font-semibold text-slate-900 tabular-nums sm:text-right">
-                      {spec.value}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Right: Deliverables List */}
-            <div className="h-full rounded-xl border border-slate-200 bg-white p-6 md:p-8 shadow-card-subtle flex flex-col">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-lg bg-primary-50 border border-primary-100 flex items-center justify-center shrink-0">
-                  <FileText className="w-5 h-5 text-primary-700" />
-                </div>
-                <h3 className="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">
-                  {item.deliverablesHeading}
-                </h3>
-              </div>
-
-              <div className="space-y-3 flex-1">
-                {item.deliverables.map((deliv, idx) => (
-                  <div
-                    key={idx}
-                    className="p-3.5 rounded-lg bg-slate-50 border border-slate-200/80 flex items-start gap-3"
-                  >
-                    <div className="w-6 h-6 rounded-md bg-primary-600 text-white flex items-center justify-center text-xs font-semibold shrink-0 mt-0.5 tabular-nums">
-                      {idx + 1}
-                    </div>
-                    <span className="text-sm font-medium text-slate-800 leading-snug">
-                      {deliv}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. PROCESS WORKFLOW */}
-      {item.workflow && item.workflow.length > 0 && (
+      {/* 3. CONNECTED WORKFLOW TIMELINE + B2G/B2B USE CASES */}
+      {((item.workflow && item.workflow.length > 0) || item.useCases) && (
         <>
-          <SectionSeparator />
-          <section id="flux" className="py-16 md:py-24 bg-white">
-            <div className="container mx-auto px-4 md:px-6">
-              <div className="max-w-3xl text-flush-left mb-12">
-                <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
-                  {item.workflowHeading || copy.workflowFallbackHeading}
-                </h2>
-              </div>
+          <section id="flux" className="relative py-16 md:py-24 bg-slate-50">
+            <div className="absolute inset-0 bg-grid-slate-thin opacity-60 pointer-events-none" />
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
-                {item.workflow.map((wf, idx) => (
-                  <div
-                    key={idx}
-                    className="h-full rounded-xl border border-slate-200 bg-slate-50 p-5 flex flex-col"
-                  >
-                    <div className="w-9 h-9 rounded-lg bg-primary-600 text-white text-sm font-semibold flex items-center justify-center mb-4 tabular-nums">
-                      {wf.step}
-                    </div>
-                    <h3 className="text-base font-bold text-slate-900 mb-2">
-                      {wf.title}
-                    </h3>
-                    <p className="text-xs text-slate-600 leading-relaxed">
-                      {wf.description}
-                    </p>
+            <div className="container relative mx-auto px-4 md:px-6">
+              {item.workflow && item.workflow.length > 0 && (
+                <div>
+                  <div className="max-w-3xl text-flush-left mb-10 md:mb-12">
+                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
+                      {item.workflowHeading || copy.workflowFallbackHeading}
+                    </h2>
                   </div>
-                ))}
-              </div>
+
+                  <div className="relative">
+                    <div
+                      className="hidden lg:block absolute top-4 left-0 right-0 h-px bg-slate-200 pointer-events-none"
+                      aria-hidden="true"
+                    />
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
+                      {item.workflow.map((wf, idx) => (
+                        <div key={idx} className="relative">
+                          <div className="w-8 h-8 rounded-full border-2 border-primary-600 bg-white text-primary-700 text-xs font-bold tabular-nums flex items-center justify-center relative z-10 mb-4">
+                            {wf.step}
+                          </div>
+                          <h3 className="text-base font-bold text-slate-900 mb-2">
+                            {wf.title}
+                          </h3>
+                          <p className="text-sm text-slate-600 leading-relaxed">
+                            {wf.description}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {item.useCases && (
+                <div
+                  className={
+                    item.workflow && item.workflow.length > 0
+                      ? "mt-16 pt-16 border-t border-slate-200"
+                      : ""
+                  }
+                >
+                  <div className="max-w-3xl text-flush-left mb-10">
+                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
+                      {item.useCasesHeading || copy.useCasesFallbackHeading}
+                    </h2>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    {/* B2G */}
+                    <div className="rounded-xl border border-slate-200 bg-white p-6 md:p-8 shadow-card-subtle relative overflow-hidden">
+                      <div className="absolute top-0 inset-x-0 h-0.5 bg-primary-600" />
+                      <div className="text-xs font-semibold text-primary-700 mb-2">
+                        {copy.b2gLabel}
+                      </div>
+                      <h3 className="text-xl md:text-2xl font-bold text-slate-900 mb-5">
+                        {item.useCases.b2gTitle}
+                      </h3>
+                      <ul className="divide-y divide-slate-100">
+                        {item.useCases.b2gItems.map((b2g, idx) => (
+                          <li
+                            key={idx}
+                            className="py-3 text-sm text-slate-700 leading-relaxed"
+                          >
+                            {b2g}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* B2B */}
+                    <div className="rounded-xl border border-slate-200 bg-white p-6 md:p-8 shadow-card-subtle relative overflow-hidden">
+                      <div className="absolute top-0 inset-x-0 h-0.5 bg-slate-400" />
+                      <div className="text-xs font-semibold text-slate-500 mb-2">
+                        {copy.b2bLabel}
+                      </div>
+                      <h3 className="text-xl md:text-2xl font-bold text-slate-900 mb-5">
+                        {item.useCases.b2bTitle}
+                      </h3>
+                      <ul className="divide-y divide-slate-100">
+                        {item.useCases.b2bItems.map((b2b, idx) => (
+                          <li
+                            key={idx}
+                            className="py-3 text-sm text-slate-700 leading-relaxed"
+                          >
+                            {b2b}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           </section>
+
+          <SectionSeparator />
         </>
       )}
 
-      {/* 5. TARGET AUDIENCE & USE CASES */}
-      {item.useCases && (
-        <>
-          <SectionSeparator />
-          <section className="py-16 md:py-24 bg-slate-50">
-            <div className="container mx-auto px-4 md:px-6">
-              <div className="max-w-3xl text-flush-left mb-12">
-                <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
-                  {item.useCasesHeading || copy.useCasesFallbackHeading}
-                </h2>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-                {/* B2G Box */}
-                <div className="h-full rounded-xl border border-slate-200 bg-white p-6 md:p-8 shadow-card-subtle flex flex-col">
-                  <span className="inline-block w-fit px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/70 mb-4">
-                    {copy.b2gLabel}
-                  </span>
-                  <h3 className="text-2xl font-bold text-slate-900 mb-6">
-                    {item.useCases.b2gTitle}
-                  </h3>
-                  <ul className="space-y-4">
-                    {item.useCases.b2gItems.map((b2g, idx) => (
-                      <li
-                        key={idx}
-                        className="flex items-start gap-3 text-sm text-slate-700"
-                      >
-                        <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                        <span>{b2g}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* B2B Box */}
-                <div className="h-full rounded-xl border border-slate-200 bg-white p-6 md:p-8 shadow-card-subtle flex flex-col">
-                  <span className="inline-block w-fit px-2.5 py-1 rounded-md text-xs font-semibold bg-primary-50 text-primary-700 border border-primary-200/70 mb-4">
-                    {copy.b2bLabel}
-                  </span>
-                  <h3 className="text-2xl font-bold text-slate-900 mb-6">
-                    {item.useCases.b2bTitle}
-                  </h3>
-                  <ul className="space-y-4">
-                    {item.useCases.b2bItems.map((b2b, idx) => (
-                      <li
-                        key={idx}
-                        className="flex items-start gap-3 text-sm text-slate-700"
-                      >
-                        <CheckCircle2 className="w-5 h-5 text-primary-600 shrink-0 mt-0.5" />
-                        <span>{b2b}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </section>
-        </>
-      )}
-
-      <SectionSeparator />
-
-      {/* 6. CTA BANNER */}
+      {/* 5. OTHER SERVICES GRID */}
       <section className="py-16 md:py-24 bg-white">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="rounded-xl bg-slate-900 text-white p-8 md:p-12 shadow-card-subtle">
-            <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold text-primary-300 mb-4">
-                <ShieldCheck className="w-4 h-4 text-primary-400" />
-                <span>{copy.ctaBadge}</span>
-              </div>
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-8">
+            {copy.otherServicesHeading}
+          </h2>
 
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-4">
-                {`${copy.ctaTitlePrefix} ${item.title}`}
-              </h2>
-
-              <p className="text-base md:text-lg text-slate-300 mb-8 leading-relaxed">
-                {ctaDict.description}
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3 md:gap-4">
-                <LocaleLink
-                  href={`/contact?service=${canonicalSlug}`}
-                  lang={lang}
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 min-h-[44px] rounded-lg bg-accent hover:bg-[var(--accent-amber-hover)] text-accent-foreground font-semibold text-base transition-colors duration-150 active:scale-[0.98]"
-                  data-testid="contact-cta-btn"
-                >
-                  <span>{ctaDict.primaryButton}</span>
-                  <ArrowRight className="w-5 h-5 shrink-0" />
-                </LocaleLink>
-
-                <a
-                  href={`tel:${contactInfo.phone.replace(/\s+/g, "")}`}
-                  onClick={() =>
-                    track("phone_click", { location: "service_detail" })
-                  }
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[44px] rounded-lg bg-white/10 hover:bg-white/15 text-white font-semibold text-base border border-white/20 transition-colors duration-150 tabular-nums"
-                >
-                  <Phone className="w-4 h-4 text-primary-400 shrink-0" />
-                  <span>{contactInfo.phone}</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <SectionSeparator />
-
-      {/* 7. OTHER SERVICES GRID */}
-      <section className="py-16 md:py-24 bg-slate-50">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="max-w-3xl text-flush-left mb-10">
-            <h2 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">
-              {copy.otherServicesHeading}
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
-            {otherServicesKeys.map((catKey) => {
-              const otherItem = allCategories[catKey];
-              const otherSlug =
-                serviceCategoryToSlugMap[catKey] || otherItem.id;
-              const OtherIcon = serviceIcons[otherSlug] || Map;
-
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {otherServicesKeys.map((key) => {
+              const cat = allCategories[key];
+              const slug = serviceCategoryToSlugMap[key] || "cadastru-sistematic";
+              const cardPhotoPosition =
+                heroImagePositionMap[slug] ?? "object-center";
               return (
                 <LocaleLink
-                  key={catKey}
-                  href={`/servicii/${otherSlug}`}
+                  key={cat.id}
+                  href={`/servicii/${slug}`}
                   lang={lang}
-                  className="group h-full rounded-xl border border-slate-200 bg-white p-6 shadow-card-subtle hover:border-primary-600/50 transition-colors duration-150 flex flex-col justify-between"
+                  className="group rounded-xl border border-slate-200 bg-white overflow-hidden shadow-card-subtle hover:border-primary-600/50 transition-colors duration-150 flex flex-col"
                 >
-                  <div>
-                    <div className="w-10 h-10 rounded-lg bg-primary-50 border border-primary-100 group-hover:bg-primary-600 text-primary-700 group-hover:text-white transition-colors duration-150 flex items-center justify-center mb-4">
-                      <OtherIcon className="w-5 h-5" />
-                    </div>
-                    <h3 className="text-base font-bold text-slate-900 group-hover:text-primary-700 transition-colors duration-150 mb-2 leading-snug">
-                      {otherItem.title}
-                    </h3>
-                    <p className="text-xs text-slate-600 leading-relaxed">
-                      {otherItem.subtitle}
-                    </p>
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100 border-b border-slate-100">
+                    <Image
+                      src={cat.imagePath}
+                      alt={cat.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      className={`object-cover ${cardPhotoPosition} transition-transform duration-300 group-hover:scale-[1.03]`}
+                    />
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-primary-600">
-                    <span>{copy.learnMore}</span>
-                    <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" />
+                  <div className="p-5 md:p-6 flex flex-col flex-1 justify-between">
+                    <div>
+                      <h3 className="text-base font-bold text-slate-900 group-hover:text-primary-700 transition-colors duration-150 mb-2">
+                        {cat.title}
+                      </h3>
+                      <p className="text-sm text-slate-600 leading-relaxed line-clamp-3">
+                        {cat.description}
+                      </p>
+                    </div>
+
+                    <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-primary-700">
+                      <span>{copy.learnMore}</span>
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-1" />
+                    </span>
                   </div>
                 </LocaleLink>
               );
@@ -592,6 +470,16 @@ export function ServiceDetailView({
           </div>
         </div>
       </section>
+
+      <SectionSeparator />
+
+      {/* 6. SHARED LIGHT CTA SECTION */}
+      <CtaSection
+        lang={lang}
+        dict={ctaDict}
+        contactInfo={contactInfo}
+        serviceSlug={canonicalSlug}
+      />
     </div>
   );
 }

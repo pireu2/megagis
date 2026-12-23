@@ -319,7 +319,7 @@
         "year": "2015-2018",
         "location": "National",
         "isTop": false,
-        "logoPath": "/logos/counties/stema_dambovita.svg",
+        "logoPath": "/logos/counties/stema_dambovita.webp",
         "logoAlt": "Wappen des Kreises Dâmbovița"
       },
       {
@@ -330,7 +330,7 @@
         "year": "2014-2015",
         "location": "National",
         "isTop": false,
-        "logoPath": "/logos/counties/stema_dambovita.svg",
+        "logoPath": "/logos/counties/stema_dambovita.webp",
         "logoAlt": "Wappen des Kreises Dâmbovița"
       }
     ]
@@ -498,7 +498,7 @@
     },
     "privacy": {
       "title": "Datenschutzrichtlinie",
-      "lastUpdated": "Letzte Aktualisierung: Juli 2026",
+      "lastUpdated": "Letzte Aktualisierung: Dezember 2026",
       "content": [
         {
           "heading": "1. Informationssammlung",
@@ -514,7 +514,15 @@
         },
         {
           "heading": "4. Benutzerrechte",
-          "body": "Gemäß der DSGVO-Gesetzgebung (EU-Verordnung 2016/679) haben Sie das Recht, Zugang zu Ihren personenbezogenen Daten, deren Berichtigung oder Löschung, Einschränkung der Verarbeitung oder das Recht, der Verarbeitung zu widersprechen, zu verlangen."
+          "body": "Gemäß der DSGVO-Gesetzgebung (EU-Verordnung 2016/679) haben Sie das Recht, Zugang zu Ihren personenbezogenen Daten, deren Berichtigung oder Löschung, Einschränkung der Verarbeitung oder das Recht, der Verarbeitung zu widersprechen, zu verlangen. Entsprechende Anfragen können an office@megagis.ro gerichtet werden und werden innerhalb von maximal 30 Tagen beantwortet."
+        },
+        {
+          "heading": "5. Auftragsverarbeiter & Webanalyse",
+          "body": "Diese Website wird auf der Infrastruktur von Vercel Inc. gehostet, die zudem cookiefreie, datenschutzfreundliche Zugriffs- und Leistungsanalysen (Vercel Web Analytics und Speed Insights) ohne Werbe-Tracking-Cookies bereitstellt. Über das Kontaktformular gesendete Anfragen werden ausschließlich über unseren SMTP-E-Mail-Anbieter an office@megagis.ro übermittelt."
+        },
+        {
+          "heading": "6. Speicherdauer",
+          "body": "Über das Kontaktformular übermittelte Daten werden nur so lange gespeichert, wie dies für die Bearbeitung Ihrer Anfrage, die Angebotserstellung, die Vertragsdurchführung oder die Erfüllung gesetzlicher Pflichten erforderlich ist. Nicht zustande gekommene Anfragen werden nach spätestens 24 Monaten gelöscht."
         }
       ]
     }
@@ -2102,7 +2110,7 @@
           "Topografischer Straßennutzungsplan",
           "Längsprofil der elektrischen Trasse"
         ],
-        "logoPath": "/logos/counties/stema_dambovita.svg",
+        "logoPath": "/logos/counties/stema_dambovita.webp",
         "logoAlt": "Wappen des Dambovita County"
       },
       {
@@ -2194,7 +2202,7 @@
           "GIS-Datenbank zur biologischen Vielfalt",
           "Georeferenzierte Sitemaps"
         ],
-        "logoPath": "/logos/counties/stema_dambovita.svg",
+        "logoPath": "/logos/counties/stema_dambovita.webp",
         "logoAlt": "Wappen des Dambovita County"
       },
       {
@@ -2248,7 +2256,7 @@
           "Straßentopografische Pläne",
           "Ausführung Straßenprofile"
         ],
-        "logoPath": "/logos/counties/stema_dambovita.svg",
+        "logoPath": "/logos/counties/stema_dambovita.webp",
         "logoAlt": "Wappen des Dambovita County"
       },
       {
@@ -2321,7 +2329,7 @@
           "Digitaler Bauplan",
           "Lokales geodätisches Netzwerk"
         ],
-        "logoPath": "/logos/counties/stema_dambovita.svg",
+        "logoPath": "/logos/counties/stema_dambovita.webp",
         "logoAlt": "Wappen des Dambovita County"
       },
       {
@@ -2340,7 +2348,7 @@
           "Längs- und Querprofile",
           "Straßenroutenstudie"
         ],
-        "logoPath": "/logos/counties/stema_dambovita.svg",
+        "logoPath": "/logos/counties/stema_dambovita.webp",
         "logoAlt": "Wappen des Dambovita County"
       },
       {
@@ -2413,7 +2421,7 @@
           "Allgemeiner Katasterplan",
           "OCPI-Unterrichtsdokumentation"
         ],
-        "logoPath": "/logos/counties/stema_dambovita.svg",
+        "logoPath": "/logos/counties/stema_dambovita.webp",
         "logoAlt": "Wappen des Dambovita County"
       },
       {
@@ -2468,7 +2476,7 @@
           "3D-DTM-Volumenberechnung für Aushub/Auffüllung",
           "Bestandsplan"
         ],
-        "logoPath": "/logos/counties/stema_dambovita.svg",
+        "logoPath": "/logos/counties/stema_dambovita.webp",
         "logoAlt": "Wappen des Dambovita County"
       },
       {
@@ -2685,7 +2693,7 @@
           "Katasterplan erhielt OCPI",
           "Ausgestellte Landtitel"
         ],
-        "logoPath": "/logos/counties/stema_dambovita.svg",
+        "logoPath": "/logos/counties/stema_dambovita.webp",
         "logoAlt": "Wappen des Dambovita County"
       },
       {
@@ -2739,7 +2747,7 @@
           "Katasterplan erhalten",
           "Ausgestellte Landtitel"
         ],
-        "logoPath": "/logos/counties/stema_dambovita.svg",
+        "logoPath": "/logos/counties/stema_dambovita.webp",
         "logoAlt": "Wappen des Dambovita County"
       },
       {
