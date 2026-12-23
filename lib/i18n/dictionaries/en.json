@@ -815,7 +815,7 @@
             "value": "Stereo 70 / Black Sea 1975"
           }
         ],
-        "ctaText": "Request a Systematic Cadaster quote",
+        "ctaText": "Request a Systematic Cadastre quote",
         "heroStats": [
           {
             "label": "Registered Properties",
@@ -1080,7 +1080,7 @@
           },
           {
             "label": "Export Formats",
-            "value": "SHP/DWG/GeoJSON"
+            "value": "SHP / DWG / GeoJSON"
           },
           {
             "label": "System Uptime",

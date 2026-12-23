@@ -880,7 +880,7 @@
           {
             "title": "Veröffentlichung und Einspruchslösung",
             "description": "Öffentliche Veröffentlichung in Gemeindeämtern, Entgegennahme von Berichtigungsanfragen und Klärung von Unstimmigkeiten vor Ort.",
-            "badge": "Rechtliche Werbung",
+            "badge": "Öffentliche Auslegung",
             "colSpan": "col-span-1 md:col-span-2"
           }
         ],
@@ -904,7 +904,7 @@
           {
             "step": "04",
             "title": "Öffentliche Ausstellung und Bearbeitung von Einsprüchen",
-            "description": "Anzeige der technischen Dokumentation für 60 Tage und Klärung von Schadensersatzansprüchen des Eigentümers."
+            "description": "Anzeige der technischen Dokumentation für 60 Tage und Klärung von Berichtigungsanträgen der Eigentümer."
           },
           {
             "step": "05",
@@ -1104,7 +1104,7 @@
           },
           {
             "label": "Exportformate",
-            "value": "SHP/DWG/GeoJSON"
+            "value": "SHP / DWG / GeoJSON"
           },
           {
             "label": "Systemverfügbarkeit",

@@ -1425,7 +1425,7 @@
           },
           {
             "label": "Formate Export",
-            "value": "SHP/DWG/GeoJSON"
+            "value": "SHP / DWG / GeoJSON"
           },
           {
             "label": "Disponibilitate Sistem",
@@ -1473,7 +1473,7 @@
           {
             "step": "03",
             "title": "Verificare & Reguli Topologice",
-            "description": "Executarea testelor automate de integritate (must not overlap, must not have gaps)."
+            "description": "Executarea testelor automate de integritate (fără suprapuneri și fără goluri topologice)."
           },
           {
             "step": "04",
